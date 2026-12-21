@@ -1,0 +1,15 @@
+{
+  "name": "lestack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Leo's personal agent & harness engineering skill stack with automated upstream sync.",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:update": "node scripts/sync.mjs --update",
+    "validate": "node scripts/validate.mjs",
+    "install:skills": "node scripts/install.mjs",
+    "install:dry": "node scripts/install.mjs --dry-run",
+    "status": "node scripts/install.mjs --status"
+  }
+}

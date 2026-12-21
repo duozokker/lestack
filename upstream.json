@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "vendorDir": "vendor",
+  "sources": {
+    "tstack": {
+      "repo": "https://github.com/t3dotgg/tstack.git",
+      "branch": "main",
+      "sha": "b4260d887cf22bd26617cdf86847138577d46414",
+      "mode": "1:1",
+      "skillsDir": "skills",
+      "include": [
+        "*"
+      ]
+    },
+    "mattpocock": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "branch": "main",
+      "sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "mode": "1:1",
+      "paths": {
+        "writing-for-agents": "skills/productivity/writing-for-agents",
+        "grilling": "skills/productivity/grilling",
+        "grill-me": "skills/productivity/grill-me",
+        "diagnosing-bugs": "skills/engineering/diagnosing-bugs"
+      }
+    },
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "branch": "main",
+      "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "mode": "1:1",
+      "skillsDir": "skills",
+      "include": [
+        "*"
+      ]
+    },
+    "impeccable": {
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "branch": "main",
+      "sha": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
+      "mode": "1:1",
+      "paths": {
+        "impeccable": ".claude/skills/impeccable"
+      }
+    },
+    "taste-skill": {
+      "repo": "https://github.com/Leonxlnx/taste-skill.git",
+      "branch": "main",
+      "sha": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "mode": "1:1",
+      "paths": {
+        "design-taste-frontend": "skills/taste-skill",
+        "taste-copywriting": "skills/taste-copywriting"
+      }
+    },
+    "tear": {
+      "repo": "https://github.com/anomalyco/tear.git",
+      "branch": "dev",
+      "sha": "a69acf264f196be8b205590a21d4369aa422664d",
+      "mode": "1:1",
+      "paths": {
+        "tear": "skills/tear"
+      }
+    },
+    "i-have-adhd": {
+      "repo": "https://github.com/ayghri/i-have-adhd.git",
+      "branch": "main",
+      "sha": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "mode": "1:1",
+      "paths": {
+        "i-have-adhd": "skills/i-have-adhd"
+      }
+    },
+    "gstack": {
+      "repo": "https://github.com/garrytan/gstack.git",
+      "branch": "main",
+      "sha": "d5ab893c19af8ea443e53205a27065e6b5a33af4",
+      "mode": "transformed",
+      "transform": "strip-gstack",
+      "paths": {
+        "office-hours": "office-hours",
+        "plan-ceo-review": "plan-ceo-review"
+      }
+    }
+  }
+}

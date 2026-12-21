@@ -1,0 +1,45 @@
+name: Sync & Validate lestack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly Monday 06:00 UTC auto-sync
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate skills & links
+        run: npm run validate
+
+  sync-upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sync all upstream skills (1:1 + gstack strip)
+        run: npm run sync:update
+      - name: Validate synced skills
+        run: npm run validate
+      - name: Create Pull Request if upstream changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(sync): update upstream skills"
+          branch: chore/sync-upstream
+          title: "chore(sync): update upstream skills"
+          body: "Automated weekly sync of pinned upstream skills in `upstream.json` (1:1 + gstack preamble strip). All validation checks passed."
