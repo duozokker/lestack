@@ -1,17 +1,9 @@
 {
   "name": "lestack",
-  "version": "0.1.0",
-  "description": "Leo's personal agent & harness engineering skill stack (harness-architect, harness-deslop, tool-smith, domain-to-skill, harness-lab, zero-friction, founder-video, ship-verify, hillclimb + synced upstream favorites).",
+  "version": "0.2.0",
+  "description": "Leo's lean cross-model skill stack for AI harnesses, zero-friction UX, interactive prototyping, full-app delivery, and synced upstream favorites.",
   "skills": [
-    "skills/ask-leo",
-    "skills/harness-architect",
-    "skills/harness-deslop",
-    "skills/tool-smith",
-    "skills/domain-to-skill",
-    "skills/harness-lab",
-    "skills/zero-friction",
-    "skills/founder-video",
-    "skills/ship-verify",
-    "skills/hillclimb"
+    "./skills/",
+    "./vendor/"
   ]
 }

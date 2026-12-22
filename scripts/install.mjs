@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, rmSync, statSync, symlinkSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const HOME = homedir();
@@ -22,6 +22,106 @@ const STATUS = argv.includes("--status");
 const UNINSTALL = argv.includes("--uninstall");
 const targetArg = argv.find((a) => a.startsWith("--target="))?.slice("--target=".length);
 const selectedTargets = targetArg ? targetArg.split(",") : ["claude", "codex", "agents", "opencode", "gemini"];
+
+// Opt-in global working rules between bounded markers; everything else in the file stays byte-identical.
+if (argv.includes("--rules")) {
+  const files = {
+    claude: join(HOME, ".claude", "CLAUDE.md"),
+    codex: join(HOME, ".codex", "AGENTS.md"),
+    gemini: join(HOME, ".gemini", "GEMINI.md"),
+  };
+  const blockRe = /<!-- lestack:begin -->[\s\S]*?<!-- lestack:end -->/;
+  const removeRe = /(?:\r?\n){0,2}<!-- lestack:begin -->[\s\S]*?<!-- lestack:end -->(?:\r?\n)?/;
+  const rulesRaw = readFileSync(join(ROOT, "starter", "AGENTS.md"), "utf8")
+    .replace("(MODELS.md)", `(${join(ROOT, "starter", "MODELS.md")})`)
+    .trim();
+
+  for (const [key, file] of Object.entries(files)) {
+    if (targetArg && !selectedTargets.includes(key)) continue;
+    const exists = existsSync(file);
+    const before = exists ? readFileSync(file, "utf8") : "";
+    const eol = before.includes("\r\n") ? "\r\n" : "\n";
+    const blockText = `<!-- lestack:begin -->${eol}${rulesRaw.replace(/\r?\n/g, eol)}${eol}<!-- lestack:end -->`;
+    const match = before.match(blockRe);
+
+    if (STATUS) {
+      const state = !exists
+        ? "missing"
+        : !match
+          ? "not-installed"
+          : match[0] === blockText
+            ? "installed"
+            : "outdated";
+      console.log(`${key.padEnd(10)} ${file}  ${state}`);
+      continue;
+    }
+
+    if (UNINSTALL) {
+      if (!match) {
+        console.log(`${key.padEnd(10)} ${file}  unchanged`);
+        continue;
+      }
+      const start = match.index;
+      const end = start + match[0].length;
+      const prefix = before.slice(0, start);
+      const suffix = before.slice(end);
+      let after;
+      if (!prefix && !suffix.replace(/^\r?\n/, "")) {
+        after = "";
+      } else if (!prefix) {
+        after = suffix.replace(/^(?:\r?\n){1,2}/, "");
+      } else if (!suffix.replace(/^\r?\n/, "")) {
+        // Strip only the separator added right before our block (marked by <!-- lestack:sep:N --> or 1-2 newlines).
+        const sepMatch = prefix.match(/<!-- lestack:sep:(\d+) -->$/);
+        if (sepMatch) {
+          const n = Number(sepMatch[1]);
+          const withoutTag = prefix.slice(0, -sepMatch[0].length);
+          after = withoutTag.slice(0, withoutTag.length - n);
+        } else {
+          after = before.replace(removeRe, "");
+        }
+      } else {
+        const sepMatch = prefix.match(/<!-- lestack:sep:(\d+) -->$/);
+        const cleanPrefix = sepMatch
+          ? prefix.slice(0, -sepMatch[0].length - Number(sepMatch[1]))
+          : prefix.replace(/(?:\r?\n){1,2}$/, "");
+        const cleanSuffix = suffix.replace(/^\r?\n/, "");
+        const needsBreak = cleanPrefix && cleanSuffix && !/\r?\n$/.test(cleanPrefix) && !/^\r?\n/.test(cleanSuffix);
+        after = cleanPrefix + (needsBreak ? eol : "") + cleanSuffix;
+      }
+      if (!DRY_RUN) {
+        if (after) writeFileSync(file, after);
+        else rmSync(file, { force: true });
+      }
+      console.log(`${key.padEnd(10)} ${file}  rules removed${DRY_RUN ? " (dry-run)" : ""}`);
+      continue;
+    }
+
+    let after;
+    if (match) {
+      // Replace strictly in place so surrounding rules and precedence stay identical.
+      after = before.slice(0, match.index) + blockText + before.slice(match.index + match[0].length);
+    } else if (!before) {
+      after = `${blockText}${eol}`;
+    } else {
+      const sep = before.endsWith(`${eol}${eol}`) ? "" : before.endsWith(eol) ? eol : `${eol}${eol}`;
+      after = `${before}${sep}<!-- lestack:sep:${sep.length} -->${blockText}${eol}`;
+    }
+
+    if (after === before) {
+      console.log(`${key.padEnd(10)} ${file}  unchanged`);
+      continue;
+    }
+    if (!DRY_RUN) {
+      mkdirSync(dirname(file), { recursive: true });
+      const backup = `${file}.before-lestack`;
+      if (exists && !existsSync(backup)) copyFileSync(file, backup);
+      writeFileSync(file, after);
+    }
+    console.log(`${key.padEnd(10)} ${file}  rules written${DRY_RUN ? " (dry-run)" : ""}`);
+  }
+  process.exit(0);
+}
 
 function collectSkills() {
   const dirs = [join(ROOT, "skills")];
@@ -112,5 +212,5 @@ for (const key of selectedTargets) {
 }
 
 if (!STATUS && !UNINSTALL) {
-  console.log(`\nTip: Pass --force to replace non-lestack folders with symlinks, or --own-only for only lestack's own skills.`);
+  console.log(`\nTip: Pass --force to replace non-lestack folders with symlinks, --own-only for only lestack's own skills, or --rules for global AGENTS/CLAUDE rules.`);
 }

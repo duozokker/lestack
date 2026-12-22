@@ -1,40 +1,38 @@
 ---
 name: zero-friction
-description: Ruthlessly simplify a product, onboarding, UX, or architecture to Apple AirPods 1-click standards ("10 steps back" + 7-year-old test). Use when designing a new app, auditing onboarding/UX friction, simplifying a bloated repo, or cutting text walls.
+description: Simplify onboarding, workflows, agent products and UX to Apple AirPods 1-click standards, including iterative simplification loops and UX hillclimbs. “Zero friction”, “Zero friction loop”, “einfacher”, “weniger Text”, “die Nutzer wissen nicht, was sie prompten sollen”.
 ---
 
-# Zero Friction (1-Click & 10 Steps Back)
+# Zero friction
 
-**The bar (7-Year-Old & Retiree Test):** Can a non-technical user with zero patience install, start, and experience real value in **under 60 seconds** with zero manual, zero IT help, and zero chance to break anything? If not, the design failed.
+**AirPods test.** Can someone who missed the demo get a useful result without help? Aim for under 60 seconds from the real entry point to usable evidence. Track first preview and first real result separately.
 
-**Reference bar:** Apple AirPods (open, works), Stripe, OpenAI, ElevenLabs. Complexity belongs in the engine room — never on the surface.
+*(For recovering drifted product scope from past prompts, run `ten-steps-back` first. For visual exploration with clickable alternatives, use `dial-in`.)*
 
-## 1. Step 10 Steps Back (before touching code or UI)
+## 1. Measure the real journey
 
-1. Read the raw intent first (recent user prompts, product docs, real user workflows — weight recent decisions highest).
-2. State the **10 % core value** in two sentences: what problem disappears for the user?
-3. **Count every click and decision** across the full journey:
-   `Website → Download → Install → First Launch → Auto-Detection → First Aha (<60s) → Core Workflow → Team/Mobile → Updates → Errors → Payment`.
-4. Justify every surviving click. Delete or automate the rest.
+Walk a cold start and a return visit. For a whole-app pass, map routes from navigation and code including secondary entry points, settings and failure paths. Mark what you actually exercised — a polished dashboard proves one screen. Protect approved layouts, workflows and brand assets.
 
-## 2. The 10 Zero-Friction Laws
+Count decisions, typed fields, clicks, waits and context switches. Note where the user needs outside knowledge. Measure on the same device, data and starting state; label estimates. An extra click that prevents an expensive mistake can earn its place.
 
-1. **Zero-Config & Auto-Detection:** Anything the software can detect, scan, or infer (paths, local tools, LAN peers, roles, permissions) is detected automatically. "Configure it in settings" is a bug.
-2. **One App, Zero Split:** One unified binary/app for all devices — never make users stitch together separate Server, Bridge, Admin, and Client installers. Auto-detect host vs. client role.
-3. **Magic Networking:** LAN peers pair via mDNS + 1-click/QR. Remote/mobile access works via 1-click encrypted tunnel + QR — never ask users for IPs, ports, URLs, `.env`, Docker, or firewall rules.
-4. **Value Before Friction:** Deliver a **<60s "Spotify Wrapped" Aha moment** with real data on first launch (never an empty dashboard). Gate payment/auth *after* value (reverse trial, magic link / passkey / QR).
-5. **AI Dropzone over Forms:** Let users drag-and-drop existing PDFs, exports, emails, or screenshots; extract & pre-fill structured config automatically so users only confirm exceptions.
-6. **Domain Precision, Zero Noise:** Filter aggressively by user role/specialty. Never show irrelevant options or developer jargon (*instance, daemon, webhook, token, endpoint, schema, proxy*).
-7. **Omnibar + Visual-First:** One fast universal search/command bar. Cut copy ruthlessly — replace paragraphs with icons, live numbers, micro-animations, and clear visual cues.
-8. **Potato-Hardware Performance:** Fast and smooth on old office machines; never require a GPU or heavy local runtimes to feel instant.
-9. **Discord Updates & Self-Healing:** Silent background updates (or 1-click corner arrow). Auto-recover broken connections; when an error is unavoidable, show 1 plain sentence + one **"Fix automatically"** button.
-10. **Preserve Brand Assets & Prototype First:** Never overwrite working logos, brand colors, or beloved pages without explicit approval. For UI redesigns, deliver **2–4 clickable single-file HTML prototypes** first before rewriting app code.
+## 2. Remove one obstacle at a time
 
-## 3. Output Format
+- **Delete the task before shortening it.** Reuse an existing connection, infer a reversible default or accept a familiar document via drag-and-drop. Ask only for uncertain exceptions; keep an override within reach.
+- **Replace the blank prompt.** Show the highest-value next job with real context (“3 Belege fehlen · Entwurf prüfen” beats an empty chat). Keep free input for unusual work; offer one labelled example or 1-click import when empty.
+- **Separate preview from commitment.** Show who, what changes, destination and consequence. Allow edit and cancel. Bind approval to the reviewed version. Keep required consent, identity checks and access boundaries.
+- **Remove explanations by changing behavior.** One clear primary action; details beside the exception. Keep actions labelled, keyboard reachable and clear without motion, sound or color.
+- **Design the second visit.** Resume unfinished work, show what changed and shorten repeat jobs. Preserve input through reconnects; offer the next useful recovery action in place.
 
-Always deliver both sides together:
-1. **Friction Audit Table:** `Phase | Current Clicks/Friction | New UX (<60s experience) | Concrete Technical Mechanism` (exact protocol/detection/fallback — never "make it intuitive").
-2. **Hidden Edge Cases Caught:** Corporate firewalls, offline mode, missing admin rights, mixed OS, broken files — with the simplest bulletproof handling.
-3. **3 Unfair-Convenience Upgrades:** Concrete moves that make users actively recommend the product.
+For setup, team rollout, payments or recovery use [journey probes](journeys.md). When asked to implement, make the highest-impact cut directly.
 
-End with numbered choices or one clear next action (e.g. *"1. Build 3 HTML prototypes  2. Implement top 5 cuts directly"*).
+## 3. Zero friction loop (and UX hillclimb)
+
+For “loop” or “immer weiter vereinfachen”, run successive passes without pausing between rounds. For an explicit UX hillclimb, pair with [hillclimb](../hillclimb/SKILL.md) in Simplification mode using the same tasks, round budget and stop rules — a preference score never overrides a failed task.
+
+1. **Freeze tasks & baseline:** Cover the common path, a returning user and one power-feature exception. Rank obstacles by frequency × effort; label guesses.
+2. **Cut from the best verified version:** Remove the largest remaining piece of user work. For an agent tool, derive inputs from authorized context and do the lookup internally while keeping choices inspectable and editable.
+3. **Replay & stress-test:** Replay from the same starting state, interrupt and resume, check phone width and realistic data. Count the **whole job** (prompts, retries, later corrections) and verify persisted state. Moving three clicks into settings or support is a regression.
+4. **Keep or revert:** Keep only when effort drops or a demonstrated confusion disappears while every required capability stays reachable. Otherwise revert only this attempt and target the next obstacle. Log one line per round (`task | before → after | evidence | keep/drop`).
+5. **Repeat until plateau:** Stop when no concrete obstacle remains, two consecutive attempts fail to improve, or the round budget ends. On whole-app passes, check untouched journeys before declaring a plateau.
+
+Replay the winner against the original baseline. Report the biggest cut, before → after with evidence, remaining friction and untested paths. Distinguish your own walkthrough from observed user behavior.
