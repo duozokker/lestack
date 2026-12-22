@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, rmSync, statSync, symlinkSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const HOME = homedir();
@@ -22,6 +22,69 @@ const STATUS = argv.includes("--status");
 const UNINSTALL = argv.includes("--uninstall");
 const targetArg = argv.find((a) => a.startsWith("--target="))?.slice("--target=".length);
 const selectedTargets = targetArg ? targetArg.split(",") : ["claude", "codex", "agents", "opencode", "gemini"];
+
+// Opt-in global working rules between bounded markers; everything else in the file stays untouched.
+if (argv.includes("--rules")) {
+  const files = {
+    claude: join(HOME, ".claude", "CLAUDE.md"),
+    codex: join(HOME, ".codex", "AGENTS.md"),
+    gemini: join(HOME, ".gemini", "GEMINI.md"),
+  };
+  const markerRe = /\n*<!-- lestack:begin -->[\s\S]*?<!-- lestack:end -->\n?/;
+  const rules = readFileSync(join(ROOT, "starter", "AGENTS.md"), "utf8")
+    .replace("(MODELS.md)", `(${join(ROOT, "starter", "MODELS.md")})`)
+    .trim();
+  const blockText = `<!-- lestack:begin -->\n${rules}\n<!-- lestack:end -->`;
+
+  for (const [key, file] of Object.entries(files)) {
+    if (targetArg && !selectedTargets.includes(key)) continue;
+    const exists = existsSync(file);
+    const before = exists ? readFileSync(file, "utf8") : "";
+    const hasMarkers = markerRe.test(before);
+
+    if (STATUS) {
+      const state = !exists
+        ? "missing"
+        : !hasMarkers
+          ? "not-installed"
+          : before.includes(blockText)
+            ? "installed"
+            : "outdated";
+      console.log(`${key.padEnd(10)} ${file}  ${state}`);
+      continue;
+    }
+
+    if (UNINSTALL) {
+      if (!hasMarkers) {
+        console.log(`${key.padEnd(10)} ${file}  unchanged`);
+        continue;
+      }
+      const rest = before.replace(markerRe, "\n").trimEnd();
+      const after = rest ? `${rest}\n` : "";
+      if (!DRY_RUN) {
+        if (after) writeFileSync(file, after);
+        else rmSync(file, { force: true });
+      }
+      console.log(`${key.padEnd(10)} ${file}  rules removed${DRY_RUN ? " (dry-run)" : ""}`);
+      continue;
+    }
+
+    const rest = hasMarkers ? before.replace(markerRe, "\n").trimEnd() : before.trimEnd();
+    const after = `${rest}${rest ? "\n\n" : ""}${blockText}\n`;
+    if (after === before) {
+      console.log(`${key.padEnd(10)} ${file}  unchanged`);
+      continue;
+    }
+    if (!DRY_RUN) {
+      mkdirSync(dirname(file), { recursive: true });
+      const backup = `${file}.before-lestack`;
+      if (exists && !existsSync(backup)) copyFileSync(file, backup);
+      writeFileSync(file, after);
+    }
+    console.log(`${key.padEnd(10)} ${file}  rules written${DRY_RUN ? " (dry-run)" : ""}`);
+  }
+  process.exit(0);
+}
 
 function collectSkills() {
   const dirs = [join(ROOT, "skills")];
@@ -112,5 +175,5 @@ for (const key of selectedTargets) {
 }
 
 if (!STATUS && !UNINSTALL) {
-  console.log(`\nTip: Pass --force to replace non-lestack folders with symlinks, or --own-only for only lestack's own skills.`);
+  console.log(`\nTip: Pass --force to replace non-lestack folders with symlinks, --own-only for only lestack's own skills, or --rules for global AGENTS/CLAUDE rules.`);
 }

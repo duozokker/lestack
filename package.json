@@ -10,6 +10,7 @@
     "validate": "node scripts/validate.mjs",
     "install:skills": "node scripts/install.mjs",
     "install:dry": "node scripts/install.mjs --dry-run",
+    "install:rules": "node scripts/install.mjs --rules",
     "status": "node scripts/install.mjs --status"
   }
 }

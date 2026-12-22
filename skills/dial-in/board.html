@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board</title>
+<!-- Fill in the three marked places. Keep the chrome as-is so every board behaves the same way. -->
+<script id="setup" type="application/json">
+{
+  "round": 1,
+  "task": "Öffne die offene Rechnung und bezahle sie.",
+  "parts": ["Start", "Navigation", "Farben", "Texte"],
+  "questions": [
+    { "ask": "Wer benutzt das zuerst?", "options": ["Ich", "Meine Eltern", "Kunden"], "pick": 0 }
+  ]
+}
+</script>
+<style>
+  :root { --bg: var(--background, #fff); --fg: var(--foreground, #18181b); --line: var(--border, #e4e4e7); --soft: var(--muted, #f4f4f5); --dim: var(--muted-foreground, #63636b); }
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 16px; color: var(--fg); background: var(--bg); font: 15px/1.4 var(--font-sans, system-ui, sans-serif) }
+  button, textarea { font: inherit; color: inherit }
+  button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer }
+  button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px }
+  .push { margin-left: auto }
+  .task { margin: 0 0 12px; font-weight: 600 }
+  .stage { border: 1px solid var(--line); border-radius: 14px; background: var(--soft); overflow: hidden; margin-bottom: 14px }
+  iframe { display: block; width: 100%; height: 720px; border: 0; margin: 0 auto; background: #fff }
+  iframe[hidden] { display: none }
+  .phone iframe { max-width: 390px }
+  .q { margin: 0 0 6px; font-weight: 600 }
+  textarea { width: 100%; min-height: 84px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical }
+  #out { margin-top: 8px; background: var(--soft); font-family: ui-monospace, monospace; font-size: 13px }
+  .copy { width: 100%; min-height: 52px; background: var(--fg); color: var(--bg); font-weight: 600 }
+</style>
+</head>
+<body>
+<p class="task" id="task"></p>
+<div class="row" id="tabs"></div>
+<div class="stage" id="stage"></div>
+<p class="q">Was soll aus dieser Variante bleiben?</p>
+<div class="row" id="likes"></div>
+<div id="questions"></div>
+<textarea id="note" aria-label="Was noch?" placeholder="Was noch? Einfach drauflos."></textarea>
+<div class="row" style="margin-top:8px"><button class="copy" id="copy">Antwort kopieren</button></div>
+<textarea id="out" aria-label="Kopierbare Antwort" readonly hidden></textarea>
+
+<!-- 1. SHARED: tokens and sample data, prepended to every variant so all show the same case. -->
+<template id="shared">
+  <style>body { margin: 0; font-family: system-ui, sans-serif }</style>
+  <script>const DATA = { bill: { from: "Stadtwerke", amount: "84,20 €", due: "3. Januar" } };</script>
+</template>
+
+<!-- 2. VARIANTS: one template each. data-name describes the idea. Each is a complete working page body. -->
+<template data-variant data-name="Eine Sache" data-idea="Zeigt nur den nächsten Schritt">
+  <main style="padding:48px 24px;text-align:center">
+    <h1 id="t"></h1><button id="b" style="font-size:20px;padding:16px 28px">Bezahlen</button>
+  </main>
+  <script>
+    t.textContent = DATA.bill.from + ", " + DATA.bill.amount;
+    b.onclick = () => { t.textContent = "Bezahlt"; b.remove() };
+  </script>
+</template>
+<template data-variant data-name="Liste" data-idea="Zeigt alles auf einen Blick">
+  <main style="padding:24px">
+    <h1>Rechnungen</h1><label id="l"><input type="checkbox"> <span id="s"></span></label>
+  </main>
+  <script>s.textContent = DATA.bill.from + " " + DATA.bill.amount + ", fällig " + DATA.bill.due;</script>
+</template>
+
+<script>
+  const setup = JSON.parse(document.getElementById("setup").textContent);
+  const $ = (id) => document.getElementById(id);
+  const shared = $("shared").innerHTML;
+  const variants = [...document.querySelectorAll("template[data-variant]")].map((t, i) => ({
+    letter: String.fromCharCode(65 + i), name: t.dataset.name, idea: t.dataset.idea, html: t.innerHTML,
+  }));
+  const keep = {};
+  const said = setup.questions.map((q) => q.pick);
+  let now = 0;
+
+  const button = (label, on, click) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", on); b.onclick = click;
+    return b;
+  };
+  const load = (v) => { v.frame.srcdoc = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>" + shared + v.html };
+
+  variants.forEach((v) => {
+    v.frame = document.createElement("iframe");
+    v.frame.title = v.letter + " " + v.name;
+    load(v);
+    $("stage").append(v.frame);
+  });
+
+  function draw() {
+    const v = variants[now];
+    $("task").textContent = "Probier: " + setup.task;
+    variants.forEach((x, i) => (x.frame.hidden = i !== now));
+    const phone = $("stage").classList.contains("phone");
+    const reset = button("Neu starten", false, () => load(v));
+    reset.className = "push"; reset.removeAttribute("aria-pressed");
+    $("tabs").replaceChildren(
+      ...variants.map((x, i) => button(x.letter + " " + x.name, i === now, () => { now = i; draw() })),
+      reset,
+      button("Handy", phone, () => { $("stage").classList.toggle("phone"); draw() }),
+    );
+    const all = setup.parts.every((p) => keep[p] === v.letter);
+    $("likes").replaceChildren(
+      button("Alles", all, () => { setup.parts.forEach((p) => all ? delete keep[p] : (keep[p] = v.letter)); draw() }),
+      ...setup.parts.map((p) => button(p, keep[p] === v.letter, () => { keep[p] === v.letter ? delete keep[p] : (keep[p] = v.letter); draw() })),
+    );
+    $("questions").replaceChildren(...setup.questions.flatMap((q, i) => {
+      const h = document.createElement("p"); h.className = "q"; h.textContent = q.ask;
+      const r = document.createElement("div"); r.className = "row";
+      r.append(...q.options.map((o, j) => button(o, said[i] === j, () => { said[i] = j; draw() })));
+      return [h, r];
+    }));
+  }
+
+  const answer = () => [
+    `Runde ${setup.round}`,
+    ...setup.parts.map((p) => `${p}: ${keep[p] ? `${keep[p]} (${variants[keep[p].charCodeAt(0) - 65].name})` : "noch nichts"}`),
+    ...setup.questions.map((q, i) => `${q.ask} ${q.options[said[i]] ?? "offen"}`),
+    $("note").value.trim(),
+  ].filter(Boolean).join("\n");
+
+  $("copy").onclick = async () => {
+    const text = answer();
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      const out = $("out");
+      out.hidden = false;
+      out.value = text;
+      out.focus();
+      out.select();
+      ok = document.execCommand("copy");
+      if (ok) out.hidden = true;
+    }
+    $("copy").textContent = ok ? "Kopiert. Jetzt im Chat einfügen." : "Unten markiert – bitte selbst kopieren.";
+    setTimeout(() => ($("copy").textContent = "Antwort kopieren"), 3000);
+  };
+  draw();
+</script>
+</body>
+</html>

@@ -81,6 +81,99 @@
         "office-hours": "office-hours",
         "plan-ceo-review": "plan-ceo-review"
       }
+    },
+    "earshot": {
+      "repo": "https://github.com/Leonxlnx/earshot.git",
+      "branch": "main",
+      "sha": "613c86743cc912c1dbbbf7a8c54ac472184b5b05",
+      "mode": "1:1",
+      "paths": {
+        "earshot": "skills/earshot",
+        "real-sound": "skills/real-sound"
+      },
+      "licenseFile": "LICENSE"
+    },
+    "cinetic": {
+      "repo": "https://github.com/Leonxlnx/cinetic.git",
+      "branch": "main",
+      "sha": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+      "mode": "1:1",
+      "paths": {
+        "cinetic": "skills/cinetic",
+        "cinetic-studio": "skills/cinetic-studio"
+      }
+    },
+    "openaeo": {
+      "repo": "https://github.com/wespreadjam/openaeo.git",
+      "branch": "main",
+      "sha": "c2ceed6613c58da37aea4b5e1e4df97f8fb3d659",
+      "mode": "1:1",
+      "paths": {
+        "openaeo": "skills/openaeo"
+      },
+      "licenseFile": "LICENSE"
+    },
+    "anthropic": {
+      "repo": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "mode": "1:1",
+      "paths": {
+        "frontend-design": "skills/frontend-design",
+        "algorithmic-art": "skills/algorithmic-art"
+      }
+    },
+    "jakubkrehel": {
+      "repo": "https://github.com/jakubkrehel/skills.git",
+      "branch": "main",
+      "mode": "1:1",
+      "paths": {
+        "better-ui": "skills/better-ui",
+        "better-colors": "skills/better-colors"
+      },
+      "licenseFile": "LICENSE",
+      "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+    },
+    "ibelick": {
+      "repo": "https://github.com/ibelick/skills.git",
+      "branch": "main",
+      "mode": "1:1",
+      "paths": {
+        "extract-taste": "skills/extract-taste",
+        "create-design-md": "skills/create-design-md"
+      },
+      "licenseFile": "LICENSE",
+      "sha": "301548b627b2415413756e85203f1cd1d47b77b4"
+    },
+    "interface-design": {
+      "repo": "https://github.com/Dammyjay93/interface-design.git",
+      "branch": "main",
+      "mode": "1:1",
+      "paths": {
+        "interface-design": ".claude/skills/interface-design"
+      },
+      "licenseFile": "LICENSE",
+      "sha": "2f9be3206855bcb2d1d0af262c8bae25cba6658d"
+    },
+    "humanizer": {
+      "repo": "https://github.com/blader/humanizer.git",
+      "branch": "main",
+      "mode": "1:1",
+      "paths": {
+        "humanizer": "skills/humanizer"
+      },
+      "licenseFile": "LICENSE",
+      "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+    },
+    "shadcn-improve": {
+      "repo": "https://github.com/shadcn/improve.git",
+      "branch": "main",
+      "mode": "1:1",
+      "paths": {
+        "improve": "skills/improve"
+      },
+      "licenseFile": "LICENSE.md",
+      "sha": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9"
     }
   }
 }

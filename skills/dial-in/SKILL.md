@@ -1,0 +1,36 @@
+---
+name: dial-in
+description: Nail a product vision with clickable prototypes and synthetic data before writing product code. “Erst mal zeigen”, “lass uns brainstormen”, “Design nailen”, “Entwürfe”, “A, aber mit der Suche aus B”.
+---
+
+# Dial in
+
+Let the user touch working alternatives, mix what works, and freeze the winner as the build contract. Keep production files, services and release workflows untouched until they ask to build.
+
+## 1. Read first
+
+Read the brief, latest corrections, screenshots, existing UI and [taste.md](taste.md). State the goal in one sentence: who opens this, what they want, what they feel afterwards. Keep existing assets and surfaces they already liked.
+
+If the idea has a fatal flaw (cheaper rival, no demand, provider terms forbid it), say so in one sentence with evidence, then continue their way.
+
+## 2. Build clickable alternatives
+
+Pick the visual lead from [design.md](design.md). Build **2–4 clickable variants** around **the same task and believable sample data**, varying one consequential product or UX idea per variant (e.g. ready-actions inbox vs. list vs. composer). Include the liked existing UI as Variant A when redesigning.
+
+- Use [board.html](board.html) for multi-variant comparison (per-part picks, reset, desktop/phone toggle, at most 3 preselected questions). For a quick single-screen check, a standalone self-contained HTML prototype works too.
+- Every visible control must work with local state, including a plausible failure and recovery. Label sample data; no remote writes or real accounts.
+- Exercise every variant end to end at desktop and phone width before showing it.
+- Show it via `html_preview` then `html_render` in T3 Code; elsewhere deliver the local HTML file. Give a 10-second task to try, name your pick in one line, and **stop and wait**.
+
+## 3. Mix
+
+Treat the newest reply as ground truth. Build the exact mix requested as Variant A of the next round; keep earlier liked variants reachable on the board and vary only what stays open. Stop once the user approves the whole direction (“das ist es”, “leg los”).
+
+## 4. Freeze the contract
+
+Save in `design/`:
+- `approved.html` — the approved prototype
+- `approved/` — desktop and phone screenshots of key/changed states
+- `VISION.md` (<40 lines) — goal sentence, what was picked and why, what was rejected and why, what stays untouched, open hypotheses, and one acceptance task
+
+Record durable taste lessons in [taste.md](taste.md) only when they generalize beyond this product. Hand off to `build-full-app` when asked to implement.
