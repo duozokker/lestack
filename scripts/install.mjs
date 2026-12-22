@@ -86,7 +86,8 @@ if (argv.includes("--rules")) {
           ? prefix.slice(0, -sepMatch[0].length - Number(sepMatch[1]))
           : prefix.replace(/(?:\r?\n){1,2}$/, "");
         const cleanSuffix = suffix.replace(/^\r?\n/, "");
-        after = cleanPrefix + cleanSuffix;
+        const needsBreak = cleanPrefix && cleanSuffix && !/\r?\n$/.test(cleanPrefix) && !/^\r?\n/.test(cleanSuffix);
+        after = cleanPrefix + (needsBreak ? eol : "") + cleanSuffix;
       }
       if (!DRY_RUN) {
         if (after) writeFileSync(file, after);
