@@ -7,6 +7,8 @@ description: Deep bug hunt using Formal Verification, model/property-based testi
 
 **Core rule:** Passing unit tests only prove what someone remembered to check. Hunt the bugs nobody anticipated, fix every confirmed bug cleanly, and ship proven work.
 
+For a specific issue, use the same starting data, action and expected state before and after the patch. Record the failing observation first. Replay on the integrated revision in the requested environment. For UI work compare the same viewport and state with redacted screenshots or a short clip. Check persisted state separately. Give a fresh verifier the task and expected result, withhold the proposed fix. If solo, replay in a clean session and label it self-verified. Stop at proof for verification-only requests.
+
 ## 1. Map the critical invariants first
 
 List the 3–7 invariants that must NEVER break in this codebase (money/math accuracy, tenant isolation, state-machine transitions, concurrency/double-submit, auth/permissions, data loss, silent swallows).

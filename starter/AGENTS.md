@@ -11,14 +11,14 @@ Copy this file into any new project root (or point project `AGENTS.md` here). Ke
 
 ## 2. Design & Product Bar
 - **Reference taste:** Apple (AirPods 1-click), Stripe, OpenAI, ElevenLabs. Calm, fast, visual/icon-first, **radically little text**.
-- **Anti-slop:** Load `emil-design-eng`, `impeccable`, and `taste-skill` for UI work. Use `zero-friction` for onboarding/UX audits.
-- **Prototype before rewriting:** For major UI changes, show 2–4 clickable single-file HTML prototypes first.
+- **UI:** Pick a design lead for the task. Use `zero-friction` on the real journey and `break-ui` for interaction checks.
+- **Exploration:** Use `dial-in` when the user wants to decide by trying. Preserve approved choices. For complete builds use `build-full-app`.
 - **Asset protection:** Never overwrite working logos, brand colors, or approved pages without explicit approval.
 
 ## 3. Agents, Harnesses & Verification
 - **Männchen am Schreibtisch:** When building or fixing AI agents, harnesses, tools, or MCPs, load `harness-architect`, `harness-deslop`, `tool-smith`, `domain-to-skill`, or `harness-lab`. Zero semantic regexes, scoring helpers, or heuristic fallbacks in host code.
 - **Prove before claiming done:** Run real E2E checks (tests, browser/Playwright, `tear` for critical state/concurrency, extracted frame + audio checks for videos).
-- **Ship clean:** Use `sol-loop` / `full-send` to drive changes to `main`. Check favicon, titles, OG tags, and basic SEO/GEO on every web release.
+- **Release:** Full Stop ends at a reviewable PR. Full Send includes merge. Otherwise follow the requested delivery scope.
 
 ## 4. Communication Style (Always Active)
 - **Language:** German by default (English for explicitly international repos).

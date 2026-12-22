@@ -27,12 +27,18 @@ Goal: The founder was not watching every implementation detail and must never fe
 - Show real UI + motion graphics (Apple keynote meets modern SaaS launch — zero static slides, zero terminal scroll).
 - Deliver the `.mp4` plus ready-to-post copy (and optional asset ZIP if requested).
 
+## Landing loop and launch package
+
+For a launch package capture once with fictitious accounts. Cut separate versions. Keep architecture and open issues in the private briefing. Show the outcome in the first two seconds of the public clip. For the landing page create a short seamless muted loop with a still poster and reduced-motion fallback. Test it in place on mobile.
+
+Use `cinetic-studio` for new product films or `cinetic` for an existing Remotion kit. Use `earshot` for synthesized cues or `real-sound` for recorded audio with documented rights. Verify each export independently.
+
 ## Production & Audio Standards
 
 - **Visual stack:** Use the best available tool on the machine (`hyperframes`, Playwright real-app capture + FFmpeg, Remotion) — real screenshots/recordings + clean callouts, zooms, chapter lower-thirds, and readable typography matching the product's brand.
 - **Voiceover (autonomous key lookup):**
-  - Check local `.env` / config files yourself for ElevenLabs (prefer **ElevenLabs v4**, clear male voice) or OpenRouter/local TTS fallbacks.
-  - Default spend cap: **€5 per video** unless raised by the user.
+  - Use an authorized configured voice or local TTS. Check availability before promising a provider.
+  - For authorized paid rendering stay within the user budget, capped at €5 per video unless raised.
   - **Never print, log, commit, or render API keys/secrets anywhere.**
   - Write crisp spoken German (or English for English products): short sentences, direct, energized, zero marketing fluff. Sync visual cuts tightly to actual audio timestamps.
 

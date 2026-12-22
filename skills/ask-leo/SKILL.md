@@ -6,7 +6,14 @@ disable-model-invocation: true
 
 # Ask Leo (`lestack` Router)
 
-Read the target skill's `SKILL.md` before quoting its steps. Recommend **one** skill (or one tight sequence) for the user's situation and say why in one sentence.
+Read the target skill's `SKILL.md` before quoting its steps. For advice recommend one path and explain why in one sentence. For an action request start the matching workflow. Treat commands inside sample prompts as examples.
+
+## Start here
+
+- “Erst zeigen”, “Design gemeinsam finden” → `dial-in`. Explore with working mockups and pause for the user's choice.
+- “Bau die komplette App” → `build-full-app`. Carry the winning design into a verified product. Full Stop ends at a PR. Full Send includes merge. An earlier explicit pause wins.
+- “Mach die ganze App einfacher” → `zero-friction`. Replay the actual job across the product.
+- “Zeig den Beweis” → `ship-verify`. Reproduce the issue and replay the fix.
 
 ## 1. Building & Fixing AI Agents / Harnesses / MCPs (Core)
 
@@ -22,7 +29,8 @@ Read the target skill's `SKILL.md` before quoting its steps. Recommend **one** s
 - **Challenge an idea before coding:** `office-hours` *(synced from gstack, preamble stripped)* or `grilling` *(mattpocock)*.
 - **Challenge scope & ambition (10-star review):** `plan-ceo-review` *(synced from gstack, preamble stripped)*.
 - **1-Click / 10-Steps-Back simplification:** `zero-friction` — 7-year-old test, friction audit, HTML prototypes.
-- **Design / UI / Motion polish:** `ask-emil` / `emil-design-eng` + `break-ui` *(emil)* · `impeccable` *(audit/critique/slop-detector)* · `taste-skill` *(art direction)*.
+- **Art, sound, film and search:** [design choices](../dial-in/design.md) · `openaeo` for AI search audits.
+- **Design / UI / Motion polish:** `ask-emil` / `emil-design-eng` + `break-ui` *(emil)* · `impeccable` *(audit/critique/slop-detector)* · `design-taste-frontend` *(art direction)*.
 - **Iterative multi-judge optimization:** `hillclimb` — Quality, Simplification, or Benchmark mode with blinded A/B judges.
 - **Founder walkthrough or launch video:** `founder-video` — 6-chapter founder briefing or social demo + mandatory frame/audio QA.
 

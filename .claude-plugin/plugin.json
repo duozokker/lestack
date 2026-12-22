@@ -12,6 +12,15 @@
     "skills/zero-friction",
     "skills/founder-video",
     "skills/ship-verify",
-    "skills/hillclimb"
+    "skills/hillclimb",
+    "skills/build-full-app",
+    "skills/dial-in",
+    "vendor/frontend-design",
+    "vendor/algorithmic-art",
+    "vendor/earshot",
+    "vendor/real-sound",
+    "vendor/cinetic",
+    "vendor/cinetic-studio",
+    "vendor/openaeo"
   ]
 }

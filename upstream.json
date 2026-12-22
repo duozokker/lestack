@@ -81,6 +81,47 @@
         "office-hours": "office-hours",
         "plan-ceo-review": "plan-ceo-review"
       }
+    },
+    "earshot": {
+      "repo": "https://github.com/Leonxlnx/earshot.git",
+      "branch": "main",
+      "sha": "613c86743cc912c1dbbbf7a8c54ac472184b5b05",
+      "mode": "1:1",
+      "paths": {
+        "earshot": "skills/earshot",
+        "real-sound": "skills/real-sound"
+      },
+      "licenseFile": "LICENSE"
+    },
+    "cinetic": {
+      "repo": "https://github.com/Leonxlnx/cinetic.git",
+      "branch": "main",
+      "sha": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+      "mode": "1:1",
+      "paths": {
+        "cinetic": "skills/cinetic",
+        "cinetic-studio": "skills/cinetic-studio"
+      }
+    },
+    "openaeo": {
+      "repo": "https://github.com/wespreadjam/openaeo.git",
+      "branch": "main",
+      "sha": "c2ceed6613c58da37aea4b5e1e4df97f8fb3d659",
+      "mode": "1:1",
+      "paths": {
+        "openaeo": "skills/openaeo"
+      },
+      "licenseFile": "LICENSE"
+    },
+    "anthropic": {
+      "repo": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "mode": "1:1",
+      "paths": {
+        "frontend-design": "skills/frontend-design",
+        "algorithmic-art": "skills/algorithmic-art"
+      }
     }
   }
 }

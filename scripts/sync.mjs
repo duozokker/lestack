@@ -78,6 +78,7 @@ async function syncSource(name, spec, vendorRoot) {
 
     // Record provenance marker inside each synced skill
     for (const { dst } of copied) {
+      if (spec.licenseFile) cpSync(join(tmp, spec.licenseFile), join(dst, "LICENSE"));
       const meta = {
         source: name,
         repo: spec.repo,
