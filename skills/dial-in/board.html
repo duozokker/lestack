@@ -8,6 +8,7 @@
 <script id="setup" type="application/json">
 {
   "round": 1,
+  "phone": false,
   "task": "Öffne die offene Rechnung und bezahle sie.",
   "parts": ["Start", "Navigation", "Farben", "Texte"],
   "questions": [
@@ -47,15 +48,16 @@
 <div class="row" style="margin-top:8px"><button class="copy" id="copy">Antwort kopieren</button></div>
 <textarea id="out" aria-label="Kopierbare Antwort" readonly hidden></textarea>
 
-<!-- 1. SHARED: tokens and sample data, prepended to every variant so all show the same case. -->
+<!-- 1. SHARED: sample data only, prepended to every variant so all show the same case. Each variant brings its own look. -->
 <template id="shared">
-  <style>body { margin: 0; font-family: system-ui, sans-serif }</style>
+  <style>body { margin: 0 }</style>
   <script>const DATA = { bill: { from: "Stadtwerke", amount: "84,20 €", due: "3. Januar" } };</script>
 </template>
 
-<!-- 2. VARIANTS: one template each. data-name describes the idea. Each is a complete working page body. -->
+<!-- 2. VARIANTS: one template each. data-name describes the idea. Each is a complete working page body.
+     The frame is 720px high: size full-height screens with 720px, since T3 Code rejects viewport units. -->
 <template data-variant data-name="Eine Sache" data-idea="Zeigt nur den nächsten Schritt">
-  <main style="padding:48px 24px;text-align:center">
+  <main style="padding:48px 24px;text-align:center;font-family:Georgia,serif">
     <h1 id="t"></h1><button id="b" style="font-size:20px;padding:16px 28px">Bezahlen</button>
   </main>
   <script>
@@ -64,7 +66,7 @@
   </script>
 </template>
 <template data-variant data-name="Liste" data-idea="Zeigt alles auf einen Blick">
-  <main style="padding:24px">
+  <main style="padding:24px;font-family:system-ui,sans-serif">
     <h1>Rechnungen</h1><label id="l"><input type="checkbox"> <span id="s"></span></label>
   </main>
   <script>s.textContent = DATA.bill.from + " " + DATA.bill.amount + ", fällig " + DATA.bill.due;</script>
@@ -145,6 +147,7 @@
     $("copy").textContent = ok ? "Kopiert. Jetzt im Chat einfügen." : "Unten markiert – bitte selbst kopieren.";
     setTimeout(() => ($("copy").textContent = "Antwort kopieren"), 3000);
   };
+  $("stage").classList.toggle("phone", !!setup.phone);
   draw();
 </script>
 </body>

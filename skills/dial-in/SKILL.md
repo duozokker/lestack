@@ -15,11 +15,11 @@ If the idea has a fatal flaw (cheaper rival, no demand, provider terms forbid it
 
 ## 2. Build clickable alternatives
 
-Pick the visual lead from [design.md](design.md). Build **2–4 clickable variants** around **the same task and believable sample data**, varying one consequential product or UX idea per variant (e.g. ready-actions inbox vs. list vs. composer). Include the liked existing UI as Variant A when redesigning.
+Pick the visual lead from [design.md](design.md). Build **3–4 clickable variants** around **the same task and believable sample data**. Each variant is a different product idea (e.g. ready-actions inbox vs. list vs. composer) **in its own visual world**: own type, own colour, own crafted signature object taken from this user's daily life. The user picks idea and look separately, so make “Aussehen” a part on the board. Include the liked existing UI as Variant A when redesigning; an existing design system fixes the look and only the idea varies.
 
-- Use [board.html](board.html) for multi-variant comparison (per-part picks, reset, desktop/phone toggle, at most 3 preselected questions). For a quick single-screen check, a standalone self-contained HTML prototype works too.
+- Use [board.html](board.html) for multi-variant comparison (per-part picks, reset, `phone: true` for phone products, at most 3 preselected questions). For a quick single-screen check, a standalone self-contained HTML prototype works too.
 - Every visible control must work with local state, including a plausible failure and recovery. Label sample data; no remote writes or real accounts.
-- Exercise every variant end to end at desktop and phone width before showing it.
+- Exercise every variant end to end at desktop and phone width before showing it. Then put the first screens side by side: with the text blurred, a stranger still tells them apart. Redo any that could swap places.
 - Show it via `html_preview` then `html_render` in T3 Code; elsewhere deliver the local HTML file. Give a 10-second task to try, name your pick in one line, and **stop and wait**.
 
 ## 3. Mix
