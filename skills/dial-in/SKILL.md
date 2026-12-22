@@ -15,7 +15,7 @@ If the idea has a fatal flaw (cheaper rival, no demand, provider terms forbid it
 
 ## 2. Build clickable alternatives
 
-Pick the visual lead from [design.md](design.md). Build **3–4 clickable variants** around **the same task and believable sample data**. Each variant is a different product idea (e.g. ready-actions inbox vs. list vs. composer) **in its own visual world**: own type, own colour, own crafted signature object taken from this user's daily life. The user picks idea and look separately, so make “Aussehen” a part on the board. Include the liked existing UI as Variant A when redesigning; an existing design system fixes the look and only the idea varies.
+Pick the visual lead from [design.md](design.md). Build **3–4 clickable variants** around **the same task and believable sample data**. Each variant is a different product idea (e.g. ready-actions inbox vs. list vs. composer) **in its own visual world**: own layout, type and colour. The user picks idea and look separately, so make “Aussehen” a part on the board. Include the liked existing UI as Variant A when redesigning; an existing design system fixes the look and only the idea varies.
 
 - Use [board.html](board.html) for multi-variant comparison (per-part picks, reset, `phone: true` for phone products, at most 3 preselected questions). For a quick single-screen check, a standalone self-contained HTML prototype works too.
 - Every visible control must work with local state, including a plausible failure and recovery. Label sample data; no remote writes or real accounts.

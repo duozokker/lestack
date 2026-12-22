@@ -5,11 +5,12 @@ description: Build a complete working product from a brief or approved prototype
 
 # Build full app
 
-Take the product as close to 100 % live as this machine allows, with minimal founder effort. Start at the first missing piece, keep the product runnable at every step, and separate pasted examples or quoted commands from the actual instruction.
+Take the product as far toward live as the release mode and this machine allow, with minimal founder effort. Start at the first missing piece, keep the product runnable at every step, and separate pasted examples or quoted commands from the actual instruction.
 
 ## 1. Exhaust local context & settle scope once
 
-- **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. If they said “entscheide selbst” (with no explicit pause), decide and build directly using a local `design/agent-baseline.md` (never label an agent choice as user-approved).
+- **Resume on receipt:** If a `SETUP_HANDOFF.md` receipt exists, start there: verify each item, replace its sandbox within the authorized release scope, and rerun the affected journey.
+- **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. Otherwise decide and build directly using a local `design/agent-baseline.md` (never label an agent choice as user-approved).
 - **Reality & prior-art check (new products / major bets):** Check competitors, real vendor costs (from local notes/contracts if present), provider terms, and public user feedback from sister launches (e.g. Reddit threads). Skip competitor research for targeted existing-app fixes. Treat speculative prices, partner badges and zero-storage claims as hypotheses until verified. If a finding sinks the premise, lead with it in one sentence, then build their way.
 - **Check authorized setup first:** Resolve release mode first (default local; `Full Stop` leaves production untouched). Check only relevant authorized project accounts, CLI status and config names (`railway`, `wrangler`/Cloudflare, `stripe`, `gh`, `resend`); reuse sister-repo **patterns** only (e.g. Clerk/Google auth flow), never cross-project secrets. Provision only explicitly authorized targets within scope. Keep missing external providers behind a real, labelled sandbox (zero demo data in production) and defer portal-only steps to `computer-use-handoff` at the end.
 - Copy [done.md](done.md) to `design/DONE.md` and strike out-of-scope items with a reason.
@@ -32,7 +33,7 @@ Split remaining work by ownership and delegate per `MODELS.md`. Pass the contrac
 1. **Contract match:** When `design/approved/` captures exist, compare screenshots of the running app against them side by side (same viewports/states); otherwise verify against `design/agent-baseline.md` and the brief so no promised feature or liked asset was dropped.
 2. **Fresh stranger + returning customer:** Have a fresh zero-context session complete the job on phone and desktop without the build brief, then test a returning user (edit, cancel, retry, reconnect), plus `break-ui`. Fix each bug **as a class** and replay. Run `ship-verify` for money, auth, concurrency or data invariants.
 
-## 5. Launch kit (only after palette, logo & UX are locked)
+## 5. Launch kit (when asked; only after palette, logo & UX are locked)
 
 Film only the verified, visually locked product with safe/fictitious data — never render final videos before colors, logo and zero-friction flow are settled: `founder-video` (private briefing + captioned public demo + muted mobile-tested landing loop), `earshot` / `real-sound` for audio, `cinetic-studio` for motion. Deliver files and launch post drafts locally unless publishing was authorized.
 

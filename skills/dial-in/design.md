@@ -13,5 +13,3 @@ Use the project's existing design system first. Pick one lead skill for the acti
 | Stress-test real use | `break-ui` (long names, narrow widths, keyboard, rapid input, slow data) |
 | UI sound cues | `earshot` for subtle cues after user action; include mute and visual equivalent |
 | Launch film & recorded audio | `cinetic-studio` (new film), `cinetic` (Remotion kit), `real-sound` (licensed audio) |
-
-Before handoff, compare the running build side by side with the approved prototype at the same viewport and state (type, spacing, focus, reduced motion, and decisions to finish).

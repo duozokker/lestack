@@ -1,6 +1,6 @@
 # Default visual & copy taste (overridable per brief)
 
-Start here when no project design system exists; the user's newest direction always overrides this sheet. Decisions happen in two seconds by feel.
+Start here when no project design system exists; the user's newest direction always overrides this sheet. Decisions happen in two seconds by feel. In `dial-in`, this is a quality floor, not a shared palette: vary canvas, layout, type, accent and density per variant.
 
 | Lean toward | Avoid |
 | --- | --- |
