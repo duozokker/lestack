@@ -9,8 +9,8 @@ Start at the first missing piece. Keep the product runnable at every step. Separ
 
 ## 1. Settle scope once
 
-- **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or major design choices remain open, run `dial-in` and pause. If they said “entscheide selbst”, write a local `design/agent-baseline.md` (never label an agent choice as user-approved).
-- **10-minute reality check:** Check existing competitors, pricing, and provider terms. Treat speculative prices, partner badges and zero-storage claims as hypotheses until verified. If a finding sinks the premise, lead with it in one sentence, then build their way.
+- **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. If they said “entscheide selbst” (with no explicit pause), decide and build directly using a local `design/agent-baseline.md` (never label an agent choice as user-approved).
+- **Reality check (new products / major bets):** Check existing competitors, pricing, and provider terms; skip for targeted existing-app fixes. Treat speculative prices, partner badges and zero-storage claims as hypotheses until verified. If a finding sinks the premise, lead with it in one sentence, then build their way.
 - **External blockers:** Check available CLIs/env first. Ask once in one batch for missing secrets/accounts (never print secrets), keep the provider boundary real behind a labelled sandbox, and finish everything independent. Keep demo data out of production.
 - Copy [done.md](done.md) to `design/DONE.md` and strike items out of scope with a reason.
 
@@ -27,7 +27,7 @@ Split remaining work by ownership and delegate per `MODELS.md`. Pass the contrac
 
 ## 4. Verify like a stranger
 
-1. **Contract match:** Compare screenshots of the running app against `design/approved/` (same viewports/states) and verify no approved feature or asset was dropped.
+1. **Contract match:** When `design/approved/` captures exist, compare screenshots of the running app against them side by side (same viewports/states); otherwise verify against `design/agent-baseline.md` and the brief so no promised feature or liked asset was dropped.
 2. **Fresh stranger + returning customer:** Have a fresh zero-context session complete the job on phone and desktop without the build brief, then test a returning user (edit, cancel, retry, reconnect), plus `break-ui`. Fix each bug **as a class** and replay. Run `ship-verify` for money, auth, concurrency or data invariants.
 
 ## 5. Launch kit (when requested)

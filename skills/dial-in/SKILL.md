@@ -33,4 +33,4 @@ Save in `design/`:
 - `approved/` — desktop and phone screenshots of key/changed states
 - `VISION.md` (<40 lines) — goal sentence, what was picked and why, what was rejected and why, what stays untouched, open hypotheses, and one acceptance task
 
-Record durable taste lessons in [taste.md](taste.md) only when they generalize beyond this product. Hand off to `build-full-app` when asked to implement.
+Save durable project preferences in `design/VISION.md` (only edit shared [taste.md](taste.md) when explicitly asked to update global `lestack` defaults). Hand off to `build-full-app` when asked to implement.

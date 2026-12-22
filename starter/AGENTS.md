@@ -8,7 +8,7 @@
 - **Verify cold.** Exercise phone and desktop as a first-time user before claiming done; never hand back unverified work.
 - **Delegate cleanly.** Follow [MODELS.md](MODELS.md) and pass skill paths, fixed choices, ownership and stop point into every subagent brief. One owner integrates.
 - **Less.** Fewer clicks, words, screens and rules. Hide advanced power one click away without deleting capability.
-- **Release boundaries.** `Full Stop` ends at a reviewable PR. `Full Send` includes merge within granted permissions. Otherwise deliver locally; clean up finished worktrees/branches.
+- **Release boundaries.** `Full Stop` ends at a reviewable PR. `Full Send` includes merge within granted permissions. Otherwise deliver locally and keep competing branches/worktrees intact unless cleanup was asked.
 
 **Voice & skill triggers:** “erst zeigen” → `dial-in` · “ganze App” → `build-full-app` · “einfacher / Zero friction loop” → `zero-friction` · “10 Schritte zurück / abgedriftet” → `ten-steps-back` · “finde alle Bugs” → `ship-verify` · “Video” → `founder-video` · agents/MCPs → `harness-architect`, `harness-deslop`, `tool-smith` · unsure → `ask-leo`. *(Voice dictation aliases: “Troll” = Trawl, “Reaper” = `tear`, “ChatCN” = shadcn, “Cynetic” = `cinetic`.)*
 
