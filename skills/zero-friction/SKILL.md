@@ -27,8 +27,12 @@ For setup, team rollout, payments or recovery use [journey probes](journeys.md).
 
 ## Zero friction loop
 
-Replay the same task from a clean state, then interrupt it mid-flow. Test with realistic volume, narrow screens and a slow device. Check that removing a field did not move work into settings, support or a later correction.
+For “loop” or “immer weiter vereinfachen”, run successive passes without asking between rounds. For an explicit UX hillclimb use [hillclimb](../hillclimb/SKILL.md) in Simplification mode with the same tasks and constraints below. Use its round budget and stop rules. A preference score never overrides a failed task.
 
-For each pass keep the change only if effort falls or the result becomes clearer without losing capability. Revert regressions. Continue while a concrete obstacle remains in scope. For ambiguous trade-offs show the difference. Distinguish your own walkthrough from observed user behavior.
+1. Freeze the goal and expected result. Include the common path, a returning user and an exception that requires a power feature. Rank obstacles by how often they occur and how much work they cause. Label guesses.
+2. Start from the best verified version. Remove the largest remaining piece of user work. For an agent tool, try deriving inputs from authorized context and doing the lookup internally. Keep the ability to inspect and correct the choice.
+3. Replay from the same starting state, then interrupt and resume. Check narrow screens and realistic data. Count the whole job, including prompts, retries and later corrections. Verify the resulting state. Hiding three clicks behind a support request is a loss.
+4. Keep a change when effort drops or a demonstrated misunderstanding disappears and every required outcome remains reachable. Otherwise undo only this attempt and try a different obstacle. Record one line per round with the task, before → after, evidence and keep/drop decision.
+5. Repeat from the winner. Stop when no concrete obstacle remains, two attempts in a row yield no improvement, or the agreed budget ends. For a whole-app pass check untouched journeys before declaring a plateau.
 
-Report the biggest cut, before → after with evidence, and the friction that remains. If the goal still takes four minutes, show where the time goes.
+Replay the winner against the original baseline. Report the biggest cut, remaining friction and untested paths. Distinguish your own walkthrough from observed user behavior.
