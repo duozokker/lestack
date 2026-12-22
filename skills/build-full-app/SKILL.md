@@ -11,7 +11,7 @@ Take the product as close to 100 % live as this machine allows, with minimal fou
 
 - **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. If they said “entscheide selbst” (with no explicit pause), decide and build directly using a local `design/agent-baseline.md` (never label an agent choice as user-approved).
 - **Reality & prior-art check (new products / major bets):** Check competitors, real vendor costs (from local notes/contracts if present), provider terms, and public user feedback from sister launches (e.g. Reddit threads). Skip competitor research for targeted existing-app fixes. Treat speculative prices, partner badges and zero-storage claims as hypotheses until verified. If a finding sinks the premise, lead with it in one sentence, then build their way.
-- **Exhaust this machine first:** Check logged-in CLIs and sister-repo patterns (`railway`, `wrangler`/Cloudflare, `stripe`, `gh`, `resend`, Clerk/Google login). Provision everything this machine already has access to (hosting, preview URL, DNS/auth/billing scaffolding). Keep missing external providers behind a real, labelled sandbox (zero demo data in production) and defer portal-only steps to `computer-use-handoff` at the end.
+- **Check authorized setup first:** Resolve release mode first (default local; `Full Stop` leaves production untouched). Check only relevant authorized project accounts, CLI status and config names (`railway`, `wrangler`/Cloudflare, `stripe`, `gh`, `resend`); reuse sister-repo **patterns** only (e.g. Clerk/Google auth flow), never cross-project secrets. Provision only explicitly authorized targets within scope. Keep missing external providers behind a real, labelled sandbox (zero demo data in production) and defer portal-only steps to `computer-use-handoff` at the end.
 - Copy [done.md](done.md) to `design/DONE.md` and strike out-of-scope items with a reason.
 
 ## 2. One real trip + Zero-Friction Loop
@@ -43,7 +43,7 @@ Check `design/DONE.md` line by line with proof, then follow the requested scope:
 - **Full Send** → `full-send` (+ `sol-loop` when available/requested) through merge within granted permissions.
 - **Neither stated** → deliver locally (or preview only when authorized); main and production stay untouched.
 
-Whenever portal-only steps remain (domain purchase, third-party API keys, live Stripe/Clerk/OAuth clicks), automatically run **`computer-use-handoff`** so the user gets one ready-to-paste prompt for their laptop Computer-Use agent instead of manual chores.
+Whenever portal-only steps remain (domain purchase, third-party API keys, live Stripe/Clerk/OAuth clicks), automatically run **`computer-use-handoff`** and put only its inner copy-paste prompt into the slot below.
 
 End short in this exact shape:
 > **Hier ist es:** link or run command (plus demo login if applicable)
