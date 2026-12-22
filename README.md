@@ -6,7 +6,7 @@ A compact, zero-slop skill stack for **AI harnesses**, **zero-friction UX**, **i
 
 ```text
 lestack/
-├── skills/        # 13 lean, original skills (≤ 75 lines each)
+├── skills/        # 14 lean, original skills (≤ 75 lines each)
 ├── vendor/        # Curated upstream skills (auto-synced via upstream.json)
 ├── starter/       # Personal Home Repo rules (AGENTS.md, CLAUDE.md, MODELS.md)
 ├── scripts/       # sync.mjs, validate.mjs, install.mjs (+ --rules), transforms/
@@ -19,7 +19,8 @@ lestack/
 |---|---|
 | `ask-leo` | Zero-context-load router across the full stack (`/ask-leo`) |
 | `dial-in` | Clickable HTML prototypes (`board.html` + `taste.md` + `design.md`) → freeze `design/approved.html` + `VISION.md` contract |
-| `build-full-app` | End-to-end product delivery from contract/brief (`done.md`, stranger test, launch kit, Full Stop PR vs Full Send merge) |
+| `build-full-app` | End-to-end product delivery: exhaust local CLIs, Zero-Friction Loop, multi-tier agent test, launch kit, Full Stop PR vs Full Send merge |
+| `computer-use-handoff` | Generate one goal-driven copy-paste prompt for a laptop Computer-Use agent (domains, portal keys, DNS/OAuth/Stripe, secure secret sinks, closed loop) |
 | `zero-friction` | Apple AirPods 1-click simplification, measured journeys (`journeys.md`), iterative **Zero-Friction Loop & UX Hillclimb** |
 | `ten-steps-back` | Recover real intent from raw history (`prompts.py`), prune drifted scope, “deeper, not bigger” |
 | `harness-architect` | Build general & specialized AI harnesses (*Männchen am Schreibtisch*, Prefix-Cache, Split-Surface approvals, Crutch Register) |

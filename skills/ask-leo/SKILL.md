@@ -11,7 +11,8 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 ## Start here
 
 - “Erst zeigen”, “Design gemeinsam finden”, “Entwürfe” → `dial-in` (clickable board, freeze approved contract).
-- “Bau die ganze App”, “App komplett fertig” → `build-full-app` (contract → live product; Full Stop = PR, Full Send = merge).
+- “Bau die ganze App”, “Eine App erstellen”, “App komplett fertig” → `build-full-app` (exhaust local CLIs, zero-friction loop, launch kit, Full Stop = PR / Full Send = merge).
+- “Computer Use Prompt”, “hol die Keys und Domain” → `computer-use-handoff` (one goal-driven copy-paste prompt for the laptop agent to finish portal-only setup).
 - “10 Schritte zurück”, “du bist abgedriftet”, “lies alle meine Prompts” → `ten-steps-back` (recover real intent, prune scope).
 - “Zero friction loop”, “mach die ganze App einfacher” → `zero-friction` (measured journeys, iterative simplification / UX hillclimb).
 - “Finde alle Bugs”, “zeig den Beweis” → `ship-verify` (non-believer repro + Formal + `tear` + E2E).
