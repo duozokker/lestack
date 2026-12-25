@@ -27,7 +27,7 @@ lestack/
 | `harness-deslop` | Live wire-check + hunt & delete the 5 Slop Classes |
 | `tool-smith` | Build tools, CLIs & MCPs **for** agents (Affordance Test, Bash/CLI vs CodeMode vs typed approval cards) |
 | `domain-to-skill` | Turn textbooks, manuals & Fachwissen into portable, hot-swappable Markdown brains |
-| `harness-lab` | Blinded subagent dogfooding, calibrated judges, `pass^3`, SkillOpt / Harvey loops |
+| `harness-lab` | Blinded subagent dogfooding, calibrated judges, `pass^3`, SkillOpt / Harvey loops, and **Learn mode**: repeated corrections become one proven change to an existing rule or skill |
 | `founder-video` | Founder Briefing (3–6 min), Social Demo & muted Landing Loop + mandatory listen-through & frame QA |
 | `ship-verify` | Non-believer repro + Formal Verification + `anomalyco/tear` + live E2E |
 | `hillclimb` | Multi-judge blinded A/B optimization (Quality, Simplification/UX, Benchmark) |
@@ -52,7 +52,7 @@ node scripts/install.mjs --rules --uninstall  # byte-preserving removal
 
 ```bash
 npm run sync:update    # Pull latest upstream skills + pin SHAs + copy licenses + strip gstack
-npm run validate       # Validate frontmatter, links, line budgets, zero gstack leftovers
+npm run validate       # Validate frontmatter, links, size budgets, no model names in skills, zero gstack leftovers
 npm run install:dry    # Preview skill symlinks across Claude, Codex, Agents, OpenCode, Gemini
 npm run install:skills # Symlink all skills into your local agent harnesses
 npm run status         # Check linked skills

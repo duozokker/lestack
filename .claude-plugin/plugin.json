@@ -1,6 +1,6 @@
 {
   "name": "lestack",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Leo's lean cross-model skill stack for AI harnesses, zero-friction UX, interactive prototyping, full-app delivery, and synced upstream favorites.",
   "skills": [
     "./skills/",

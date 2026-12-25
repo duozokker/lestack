@@ -33,7 +33,9 @@ Split remaining work by ownership and delegate per `MODELS.md`. Pass the contrac
 1. **Contract match:** When `design/approved/` captures exist, compare screenshots of the running app against them side by side (same viewports/states); otherwise verify against `design/agent-baseline.md` and the brief so no promised feature or liked asset was dropped.
 2. **Fresh stranger + returning customer:** Have a fresh zero-context session complete the job on phone and desktop without the build brief, then test a returning user (edit, cancel, retry, reconnect), plus `break-ui`. Fix each bug **as a class** and replay. Run `ship-verify` for money, auth, concurrency or data invariants.
 
-## 5. Launch kit (when asked; only after palette, logo & UX are locked)
+## 5. Show it (only after palette, logo & UX are locked)
+
+Every finished app or larger visible change ends with a short real-UI video; the full launch kit only when asked.
 
 Film only the verified, visually locked product with safe/fictitious data — never render final videos before colors, logo and zero-friction flow are settled: `founder-video` (private briefing + captioned public demo + muted mobile-tested landing loop), `earshot` / `real-sound` for audio, `cinetic-studio` for motion. Deliver files and launch post drafts locally unless publishing was authorized.
 

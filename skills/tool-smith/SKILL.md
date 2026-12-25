@@ -45,4 +45,5 @@ Before shipping a tool or MCP server:
 - [ ] **Tool count:** Can 5 overlapping endpoints collapse into 1 parameterized read tool (`list`/`search`/`get`)?
 - [ ] **Schema size:** Description is 1–3 crisp sentences stating *when to use it*, *key constraints*, and *what it returns* (zero filler).
 - [ ] **Live agent test:** Run a real agent (not just a unit test) against 3 realistic tasks + 2 error cases; inspect the actual tool calls and wasted turns.
+- [ ] **`--help`:** The one command that matters stands alone on its own line at the top, no version banner. Help and unknown flags never execute anything.
 - [ ] **No secret leakage:** Credentials live in env/vault/gateway, never returned in tool results or shell env.

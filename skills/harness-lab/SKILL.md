@@ -1,6 +1,6 @@
 ---
 name: harness-lab
-description: Evaluate, dogfood, and iteratively optimize an AI harness, agent, toolset, or skill using blinded subagents, calibrated judges, pass^3 benchmarks, and SkillOpt/Hillclimb loops. Use when testing or improving Sachbearbeiter, ZACK, MCPs, skills, or comparing budget models + skills vs frontier models.
+description: Evaluate, dogfood, and iteratively optimize an AI harness, agent, toolset, or skill using blinded subagents, calibrated judges, pass^3 benchmarks, and SkillOpt/Hillclimb loops, and turn repeated user corrections into lasting rules. Use when testing or improving an agent, MCP or skill, comparing model tiers, or on “lern daraus”, “schon wieder”, “nie wieder”.
 ---
 
 # Harness Lab (Dogfooding, Blinded Evals & SkillOpt)
@@ -31,11 +31,11 @@ An agent that knows it is being tested behaves differently. Enforce strict blind
    - Sees ONLY: task input, raw source evidence, final output (with sanitized labels `A`/`B`, never model names), and the rubric. Never sees the candidate's chain-of-thought.
    - **Judge License (mandatory before first run):** Run the judge against 1 known-good output (must pass) AND 2 **deliberately broken outputs** (must catch both bugs). A judge that has never caught a planted bug is not licensed.
 
-## 4. Two Lab Modes
+## 4. Three Lab Modes
 
 ### Mode A: Harness / Model Shootout (Dogfooding & Crutch Testing)
 Compare two setups on the exact same frozen cases in parallel via `delegate_task`:
-- **Budget + Skill Brain vs. Raw Frontier:** e.g. `DeepSeek + skills` vs `Frontier raw` — measure accuracy, speed, and cost side-by-side.
+- **Budget + Skill Brain vs. Raw Frontier:** measure accuracy, speed, and cost side-by-side.
 - **Crutch Ablation:** Run `with crutch` vs `without crutch` (or `Freehand baseline`). If removing a crutch holds accuracy or cuts cost/latency, **delete the crutch** and update `docs/crutch-register.md`.
 
 ### Mode B: Automated SkillOpt / Harness Hillclimb Loop
@@ -48,6 +48,13 @@ Inspired by Microsoft `SkillOpt` + Harvey Autoresearch + `hillclimb`. Keep a led
    - Primary score improved (or held while cost/latency dropped meaningfully), AND
    - **Zero guard regressions:** prompt/skill length did not bloat without gain, prefix-cache hit % did not drop, deterministic oracles stay 100 % green, no previously passing case regressed.
 5. **Held-Out Gate:** Before merging/shipping the winning candidate, run the **Held-Out split** (`pass^3`). Promote ONLY if Held-Out improves or holds with lower cost/complexity.
+
+### Mode C: Learn from Corrections (recursive self-improvement)
+1. **Collect** the user's own words with date and thread: this session, plus `python3 <this skill>/../ten-steps-back/prompts.py --list`, then `--project NAME --since DATE > <scratch>/prompts.txt` (or the harness's own transcripts). Skip every project that may hold client or patient data; raw history never enters git.
+2. **Condense** by the mistake behind the words, not the topic. Once is an observation: fix the work, change no rule. Repeated across threads, or explicitly meant to last, is a requirement.
+3. **Change one thing in the stack's own repo** (never through an installed symlink), first fit wins: sharpen or delete the rule that already covers it and failed → a check, default or command → one line in the always-loaded `starter/AGENTS.md` → the skill that owns the workflow (visual taste: `dial-in/taste.md`). Never a new skill per correction, never a trick for one model. At the size budget, remove one whole rule that no longer earns its place, or use the owning skill; never squeeze the wording of the others to make room.
+4. **Prove it** with an anonymized copy of the real situation, blinded as in §2: fails without the change, passes with it (`pass^3`, two model families where available), old cases stay green. No gain → revert and log it in the [ledger](references/lab-ledger.md). Not measured → propose it, do not commit it.
+5. **Ship one reviewable PR** once `npm run validate` is green. The commit carries `Learned-from:` (abstracted, no names), `Case:` and `Delete-when:`, so the rule itself stays short. On every model upgrade, rerun the cases without the rule and delete what no longer earns its place.
 
 ## 5. Final Lab Report
 

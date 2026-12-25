@@ -50,7 +50,7 @@ Apply these four anti-slop rules to every generated skill:
 ## 4. Validate the brain (before shipping)
 
 Hand the new skill package to `harness-lab`:
-1. Run **at least 5 real + 3 adversarial cases** on your target budget model (e.g. DeepSeek) **with vs. without** the skill (`pass^3`).
+1. Run **at least 5 real + 3 adversarial cases** on your target budget model **with vs. without** the skill (`pass^3`).
 2. Confirm **zero Negative Transfer**: every case improves or holds; latency and tokens stay within budget.
 3. Optimize the `SKILL.md` via `harness-lab`'s **SkillOpt loop** (bounded edits accepted only on strict held-out improvement).
 4. Once thousands of verified trajectories exist, optionally distill into weights (Phase 2) — never fine-tune weights before the skill brain beats baseline!

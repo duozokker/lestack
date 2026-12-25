@@ -15,6 +15,17 @@ const TARGETS = {
 };
 
 const argv = process.argv.slice(2);
+const USAGE = `node scripts/install.mjs --dry-run
+
+Preview only. Without --dry-run it links all skills into every harness.
+  --status | --uninstall | --force | --own-only | --target=${Object.keys(TARGETS).join(",")}
+  --rules   global rules instead of skills (combines with --dry-run, --status, --uninstall)`;
+const unknown = argv.filter((a) => !/^--(dry-run|own-only|force|status|uninstall|rules|target=.+)$/.test(a));
+if (unknown.length) {
+  const help = unknown.some((a) => a === "--help" || a === "-h");
+  (help ? console.log : console.error)(help ? USAGE : `Unknown option: ${unknown.join(" ")}\n\n${USAGE}`);
+  process.exit(help ? 0 : 1);
+}
 const DRY_RUN = argv.includes("--dry-run");
 const OWN_ONLY = argv.includes("--own-only");
 const FORCE = argv.includes("--force");
