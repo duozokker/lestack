@@ -23,7 +23,7 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 - **Fix / de-slop an existing agent or MCP:** `harness-deslop` — Live wire-check + hunt the 5 Slop Classes.
 - **Design tools, CLIs, or MCPs for agents:** `tool-smith` — Affordance test, Bash/CLI vs. CodeMode vs. typed approval cards, file-offload.
 - **Turn textbooks / manuals / Fachwissen into skills:** `domain-to-skill` — Portable hot-swappable Markdown brains (`SKILL.md` + `references/`).
-- **Test, dogfood, or SkillOpt-tune a harness:** `harness-lab` — Blinded subagent evals, calibrated judge, `pass^3`, Held-Out gate.
+- **Test, dogfood, or SkillOpt-tune a harness:** `harness-lab` — Blinded subagent evals, calibrated judge, `pass^3`, Held-Out gate. “Lern daraus”, “schon wieder” → its Learn mode.
 - **Write or tighten any skill / `AGENTS.md`:** `writing-for-agents` *(mattpocock)*.
 
 ## 2. Product, Design, Copy, Audio, Video & Search

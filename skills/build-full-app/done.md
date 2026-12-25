@@ -27,6 +27,6 @@ Copy to `design/DONE.md`. Strike anything out of scope with a one-line reason; p
 - [ ] Secrets stay out of code, logs, screenshots and videos
 - [ ] Rendered HTML crawlable with sitemap and accurate structured data (`openaeo` if requested)
 
-**Launch assets (if requested)**
-- [ ] Landing loop, public demo and founder briefing watched/listened in full (frame + audio QA)
+**Video & launch assets**
+- [ ] Short video of the real UI delivered (landing loop, public demo and founder briefing if requested); each watched/listened in full (frame + audio QA)
 - [ ] Social/launch drafts delivered locally; nothing published without explicit authorization

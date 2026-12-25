@@ -9,6 +9,15 @@ const ROOT = resolve(import.meta.dirname, "..");
 const MANIFEST_PATH = join(ROOT, "upstream.json");
 
 const args = new Set(process.argv.slice(2));
+const unknown = [...args].filter((a) => !/^--(update|only=.+)$/.test(a));
+if (unknown.length) {
+  const help = unknown.some((a) => a === "--help" || a === "-h");
+  (help ? console.log : console.error)(`${help ? "" : `Unknown option: ${unknown.join(" ")}\n\n`}node scripts/sync.mjs --update
+
+Pull the latest upstream skills and move the pins. Without --update it restores the pinned versions.
+  --only=NAME,NAME   limit to sources from upstream.json`);
+  process.exit(help ? 0 : 1);
+}
 const UPDATE = args.has("--update");
 const ONLY = [...args].find((a) => a.startsWith("--only="))?.slice("--only=".length)?.split(",") ?? null;
 

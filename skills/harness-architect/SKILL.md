@@ -15,7 +15,7 @@ State four choices in writing before creating files:
 
 | Axis | Options | What it changes |
 |---|---|---|
-| **Model tier** | Frontier vs. Fast/Budget (e.g. DeepSeek, Flash, Haiku) | **Model-Tier Flip:** Frontier thrives with minimal scaffolding (crutches become cages). Budget models need curated skills, tighter tool budgets, and explicit verification hooks. |
+| **Model tier** | Frontier vs. Fast/Budget | **Model-Tier Flip:** Frontier thrives with minimal scaffolding (crutches become cages). Budget models need curated skills, tighter tool budgets, and explicit verification hooks. |
 | **Runtime shape** | Single-turn structured output vs. Multi-turn workspace loop | Default to a **workspace loop** whenever the task requires reading multiple sources, searching, computing, or iterating. Use single-turn schema output only for narrow classification/extraction leaves. |
 | **Side-effect risk** | Read-only vs. External writes (emails, bookings, DB mutations, deploys) | External writes require **Split-Surface Approvals** (Section 4). |
 | **Domain knowledge** | General vs. Regulated/Specialized (tax, law, medicine) | Facts live in portable skill/reference folders (load `domain-to-skill`), never hardcoded in Python/TS. |

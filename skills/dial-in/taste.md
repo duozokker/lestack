@@ -16,6 +16,8 @@ Start here when no project design system exists; the user's newest direction alw
 
 **Simple and powerful:** Hide advanced controls one click away; never delete real capability to make a screen look empty.
 
+**Slop test, deepest layer first:** (1) *Claim:* a sentence, section or number a competitor could paste unchanged gets a specific true one or goes. (2) *Composition:* every block, metric and chart answers a question this user has here; “four fit in a row” is not a reason. (3) *Surface:* colour, radius and type come last. Banning a default only summons the next one, so name what the choice says about this product.
+
 **Reference bar:** Browserbase, Firecrawl (sites); Linear, Notion, OpenCode, T3 Code (apps); Stripe, Finom, Trade Republic (fintech); Apple AirPods (setup).
 
 **Copy:** Plain spoken German (or English for English repos), short sentences, no AI rhythm, no em-dash padding.

@@ -4,7 +4,7 @@
   prompts.py --list                         projects and prompt counts
   prompts.py --project NAME [--since DATE]  typed prompts for one project
   prompts.py --thread ID                    one thread
-  prompts.py --grep REGEX                   across all projects
+  prompts.py --project NAME --grep REGEX    filter; --all instead of --project reads every project
 
 Long pastes are trimmed, repeated lines deduplicated, and common secret formats masked.
 Never commit exported output to a repository.
@@ -25,12 +25,13 @@ ap.add_argument("--list", action="store_true")
 ap.add_argument("--project")
 ap.add_argument("--thread")
 ap.add_argument("--grep")
+ap.add_argument("--all", action="store_true", help="every project, including any with client or patient data")
 ap.add_argument("--since", default="")
 ap.add_argument("--max", type=int, default=3000, help="characters kept per prompt")
 ap.add_argument("--db", default=os.path.expanduser("~/.t3/userdata/statev2.sqlite"))
 a = ap.parse_args()
-if not (a.list or a.project or a.thread or a.grep):
-    ap.error("choose --list, --project, --thread or --grep")
+if not (a.list or a.project or a.thread or a.all):
+    ap.error("choose --list, --project NAME, --thread ID or --all")
 if not os.path.exists(a.db):
     sys.exit(f"No T3 Code history at {a.db}. Pass --db, or read transcripts from the active harness.")
 

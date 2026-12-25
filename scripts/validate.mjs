@@ -7,7 +7,19 @@ const OWN_DIR = join(ROOT, "skills");
 const VENDOR_DIR = join(ROOT, "vendor");
 
 const FORBIDDEN_GSTACK_RE = /(gstack-skill-load|gstack-skill-start|gstack-telemetry|GSTACK_INSTRUCTION_BEGIN|SKILL_START_PROTO|TEL_START)/;
-const OWN_MAX_LINES = 180;
+const OWN_MAX_LINES = 75;
+const RULES_MAX_WORDS = 450; // starter/AGENTS.md is loaded in every session
+
+// Model names age; they belong in starter/MODELS.md only. Harness names (Claude, Codex, Gemini) are fine.
+const MODEL_RE = /\b(Opus|Sonnet|Haiku|Fable|DeepSeek|GPT|(Claude|Gemini)[- ]?\d)\b/i;
+
+const argv = process.argv.slice(2);
+if (argv.length) {
+  const help = argv.some((a) => a === "--help" || a === "-h");
+  const usage = "node scripts/validate.mjs\n\nRead-only checks for all skills and rules. Takes no options.";
+  (help ? console.log : console.error)(help ? usage : `Unknown option: ${argv.join(" ")}\n\n${usage}`);
+  process.exit(help ? 0 : 1);
+}
 
 function listSkillDirs(baseDir) {
   if (!existsSync(baseDir)) return [];
@@ -69,7 +81,7 @@ function checkGroup(label, baseDir, isOwn) {
   for (const { name, dir } of dirs) {
     const skillPath = join(dir, "SKILL.md");
     const content = readFileSync(skillPath, "utf8");
-    const lines = content.split("\n").length;
+    const lines = content.trimEnd().split("\n").length;
     const fm = parseFrontmatter(content);
 
     if (!fm) {
@@ -92,8 +104,8 @@ function checkGroup(label, baseDir, isOwn) {
     }
 
     if (isOwn && lines > OWN_MAX_LINES) {
-      console.warn(`  ! ${name}: ${lines} lines (target <= ${OWN_MAX_LINES}; consider progressive disclosure)`);
-      warnings++;
+      console.error(`  ✗ ${name}: ${lines} lines (budget ${OWN_MAX_LINES}; cut or merge before adding)`);
+      errors++;
     }
 
     for (const md of walkMd(dir)) {
@@ -103,6 +115,11 @@ function checkGroup(label, baseDir, isOwn) {
         errors++;
       }
       if (isOwn) {
+        const model = mdText.match(MODEL_RE)?.[0];
+        if (model) {
+          console.error(`  ✗ ${relative(ROOT, md)}: names model '${model}'; use a role from starter/MODELS.md`);
+          errors++;
+        }
         for (const b of checkRelativeLinks(md)) {
           console.error(`  ✗ broken link: ${b}`);
           errors++;
@@ -118,6 +135,19 @@ function checkGroup(label, baseDir, isOwn) {
 
 checkGroup("Own skills (skills/)", OWN_DIR, true);
 checkGroup("Synced upstream skills (vendor/)", VENDOR_DIR, false);
+
+const rules = readFileSync(join(ROOT, "starter", "AGENTS.md"), "utf8");
+const ruleWords = rules.trim().split(/\s+/).length;
+console.log(`\nstarter/AGENTS.md: ${ruleWords}/${RULES_MAX_WORDS} words`);
+if (ruleWords > RULES_MAX_WORDS) {
+  console.error("  ✗ over budget; replace a rule instead of adding one");
+  errors++;
+}
+
+if (MODEL_RE.test(rules)) {
+  console.error("  ✗ starter/AGENTS.md names a model; use a role from starter/MODELS.md");
+  errors++;
+}
 
 // Check duplicate names between own and vendor
 const ownNames = new Set(listSkillDirs(OWN_DIR).map((s) => s.name));
