@@ -15,6 +15,7 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 - “Computer Use Prompt”, “hol die Keys und Domain” → `computer-use-handoff` (one goal-driven copy-paste prompt for the laptop agent to finish portal-only setup).
 - “10 Schritte zurück”, “du bist abgedriftet”, “lies alle meine Prompts” → `ten-steps-back` (recover real intent, prune scope).
 - “Zero friction loop”, “mach die ganze App einfacher” → `zero-friction` (measured journeys, iterative simplification / UX hillclimb).
+- “Nicht einfach oben drauf”, “das Neue ist zu prominent”, “schon wieder ein Banner” → `ui-rebalance-gate` (place by job, count against the approved state, cold read).
 - “Finde alle Bugs”, “zeig den Beweis” → `ship-verify` (non-believer repro + Formal + `tear` + E2E).
 
 ## 1. Building & Fixing AI Agents / Harnesses / MCPs (Core)
