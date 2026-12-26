@@ -35,8 +35,10 @@ function parseFrontmatter(content) {
   const block = match[1];
   const name = block.match(/^name:\s*["']?([^"'\n]+)["']?/m)?.[1]?.trim() || "";
   const hasDesc = /^description:\s*\S/m.test(block);
+  // An unquoted ": " or " #" makes the YAML invalid or cuts it off, and the harness drops the skill silently.
+  const badDesc = /^description:[ \t]+(?![ \t"'>|]).*(:\s| #)/m.test(block);
   const userOnly = /^disable-model-invocation:\s*true\b/m.test(block);
-  return { name, hasDesc, userOnly };
+  return { name, hasDesc, badDesc, userOnly };
 }
 
 function checkRelativeLinks(mdPath) {
@@ -97,6 +99,10 @@ function checkGroup(label, baseDir, isOwn) {
       }
       if (!fm.hasDesc) {
         console.error(`  ✗ ${name}: missing frontmatter 'description'`);
+        errors++;
+      }
+      if (fm.badDesc) {
+        console.error(`  ✗ ${name}: unquoted ': ' or ' #' in 'description' breaks the YAML`);
         errors++;
       }
       if (fm.userOnly) userInvoked++;

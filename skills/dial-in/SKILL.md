@@ -1,6 +1,6 @@
 ---
 name: dial-in
-description: Nail a product vision with clickable prototypes and synthetic data before writing product code. “Erst mal zeigen”, “lass uns brainstormen”, “Design nailen”, “Entwürfe”, “A, aber mit der Suche aus B”.
+description: Nail a product vision with clickable prototypes and synthetic data before writing product code. “Erst mal zeigen”, “lass uns brainstormen”, “Design nailen”, “Entwürfe”, “A, aber mit der Suche aus B”. Also (go to §5) when a demo, prototype or second design should go into an existing app, “übernimm die Demo”, “zwei Designs”.
 ---
 
 # Dial in
@@ -8,6 +8,8 @@ description: Nail a product vision with clickable prototypes and synthetic data 
 Let the user touch working alternatives, mix what works, and freeze the winner as the build contract. Keep production files, services and release workflows untouched until they ask to build.
 
 ## 1. Read first
+
+If `design/VISION.md` names another integrator, log the wish in `design/FEEDBACK.md` and stop here, no variants. Only the user can hand you that role.
 
 Read the brief, latest corrections, screenshots, existing UI and [taste.md](taste.md). State the goal in one sentence: who opens this, what they want, what they feel afterwards. Keep existing assets and surfaces they already liked.
 
@@ -31,6 +33,11 @@ Treat the newest reply as ground truth. Build the exact mix requested as Variant
 Save in `design/`:
 - `approved.html` — the approved prototype
 - `approved/` — desktop and phone screenshots of key/changed states
-- `VISION.md` (<40 lines) — goal sentence, what was picked and why, what was rejected and why, what stays untouched, open hypotheses, and one acceptance task
+- `VISION.md` (<40 lines) — first line `Integrator: <one name or thread>. Everyone else builds to this file and only logs wishes in FEEDBACK.md, no drafts of their own. Demos enter only through dial-in §5.`, then goal sentence, what was picked and why, what was rejected and why, what stays untouched, open hypotheses, and one acceptance task
+- `FEEDBACK.md` — the one inbox for team wishes (Slack, calls): date, who, screen, wish. A wish is not an approval; the integrator takes it into the contract or declines it there
 
 Save durable project preferences in `design/VISION.md` (only edit shared [taste.md](taste.md) when explicitly asked to update global `lestack` defaults). Hand off to `build-full-app` when asked to implement.
+
+## 5. Reconcile a demo or second design
+
+Only the integrator does this, before any of the fork's code reaches the app. Pick the base (the running app unless the user says otherwise), list the fork's winners, get them approved like any mix (user away: deliver the list, leave the app alone), and update the contract. Mark the fork archived in `VISION.md` with its last commit and build nothing on it again; the app is built from the contract only. Its branches, PRs and files stay until cleanup is asked.
