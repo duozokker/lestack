@@ -10,7 +10,7 @@ Take the product as far toward live as the release mode and this machine allow, 
 ## 1. Exhaust local context & settle scope once
 
 - **Resume on receipt:** If a `SETUP_HANDOFF.md` receipt exists, start there: verify each item, replace its sandbox within the authorized release scope, and rerun the affected journey.
-- **Vision & contract:** If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. Otherwise decide and build directly using a local `design/agent-baseline.md` (never label an agent choice as user-approved).
+- **Vision & contract:** A demo or second design goes through `dial-in` §5 first. If `design/VISION.md` and `design/approved.html` exist, treat them as the **contract**. If the user asked to see options first or pause on choices, run `dial-in` and pause. Otherwise the design owner (`MODELS.md`) decides and builds directly using a local `design/agent-baseline.md`, line 1 `Integrator: <name>` (never label an agent choice as user-approved).
 - **Reality & prior-art check (new products / major bets):** Check competitors, real vendor costs (from local notes/contracts if present), provider terms, and public user feedback from sister launches (e.g. Reddit threads). Skip competitor research for targeted existing-app fixes. Treat speculative prices, partner badges and zero-storage claims as hypotheses until verified. If a finding sinks the premise, lead with it in one sentence, then build their way.
 - **Check authorized setup first:** Resolve release mode first (default local; `Full Stop` leaves production untouched). Check only relevant authorized project accounts, CLI status and config names (`railway`, `wrangler`/Cloudflare, `stripe`, `gh`, `resend`); reuse sister-repo **patterns** only (e.g. Clerk/Google auth flow), never cross-project secrets. Provision only explicitly authorized targets within scope. Keep missing external providers behind a real, labelled sandbox (zero demo data in production) and defer portal-only steps to `computer-use-handoff` at the end.
 - Copy [done.md](done.md) to `design/DONE.md` and strike out-of-scope items with a reason.
@@ -23,7 +23,7 @@ For agent/MCP products, the trip is: copy one prompt, paste, authorize, get a re
 
 ## 3. Build and delegate cleanly
 
-Split remaining work by ownership and delegate per `MODELS.md`. Pass the contract, fixed choices, relevant `lestack` skill paths, ownership, proof and stop point into every subagent brief. Keep integration with one owner; reproduce every worker claim on the integrated build.
+Split remaining work by ownership; route and brief per `MODELS.md`. Keep integration with one owner; reproduce every worker claim on the integrated build.
 
 - **UI:** Load `dial-in/taste.md` and `dial-in/design.md`; lift markup/tokens from `design/approved.html` when present, extend across every route, phone/desktop, empty and recovery states.
 - **Public site:** Verify rendered copy (`humanizer`), titles, canonical URLs, crawlability, sitemap, structured data, and `openaeo` for requested AI-search audits (distinguish observed citations from untested visibility).

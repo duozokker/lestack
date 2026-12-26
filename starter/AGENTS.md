@@ -9,7 +9,7 @@
 - **Check what hangs on it.** Before editing or deleting, resolve the real target (`readlink -f`). Before deleting, check running processes, ignored files (`git status --ignored`) and stacked PRs (retarget them). Keep what is in use (a busy worktree stays whole), clear the rest, report both.
 - **Green expires.** A passing run counts only for the exact head and base it ran on. Merge one PR at a time: update, wait, merge.
 - **Secrets stay unread.** Never print credential files raw. List field names first, then extract only the non-secret fields you need.
-- **Delegate cleanly.** Follow [MODELS.md](MODELS.md) and pass skill paths, fixed choices, ownership and stop point into every brief. One owner integrates.
+- **Delegate cleanly.** Follow [MODELS.md](MODELS.md) over skills. One design integrator, named in `design/VISION.md`; others obey it, only log wishes in `design/FEEDBACK.md`.
 - **Less.** Fewer clicks, words, screens and rules. Hide advanced power one click away without deleting capability.
 - **Release boundaries.** `Full Stop` ends at a reviewable PR. `Full Send` includes merge within granted permissions. Otherwise deliver locally; keep other branches and worktrees unless cleanup was asked.
 
