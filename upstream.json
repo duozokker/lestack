@@ -15,7 +15,7 @@
     "mattpocock": {
       "repo": "https://github.com/mattpocock/skills.git",
       "branch": "main",
-      "sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "sha": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
       "mode": "1:1",
       "paths": {
         "writing-for-agents": "skills/productivity/writing-for-agents",
@@ -27,7 +27,7 @@
     "emil": {
       "repo": "https://github.com/emilkowalski/skills.git",
       "branch": "main",
-      "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
       "mode": "1:1",
       "skillsDir": "skills",
       "include": [
@@ -37,7 +37,7 @@
     "impeccable": {
       "repo": "https://github.com/pbakaus/impeccable.git",
       "branch": "main",
-      "sha": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
+      "sha": "4216d6b1d942f86182a098b63badabaff4019138",
       "mode": "1:1",
       "paths": {
         "impeccable": ".claude/skills/impeccable"
@@ -46,7 +46,7 @@
     "taste-skill": {
       "repo": "https://github.com/Leonxlnx/taste-skill.git",
       "branch": "main",
-      "sha": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "sha": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
       "mode": "1:1",
       "paths": {
         "design-taste-frontend": "skills/taste-skill",
@@ -56,7 +56,7 @@
     "tear": {
       "repo": "https://github.com/anomalyco/tear.git",
       "branch": "dev",
-      "sha": "a69acf264f196be8b205590a21d4369aa422664d",
+      "sha": "45326fd7ac22f64fb79120ba1e67464b40447c07",
       "mode": "1:1",
       "paths": {
         "tear": "skills/tear"
@@ -74,7 +74,7 @@
     "gstack": {
       "repo": "https://github.com/garrytan/gstack.git",
       "branch": "main",
-      "sha": "d5ab893c19af8ea443e53205a27065e6b5a33af4",
+      "sha": "02281892935757bbb16d7a8b1ab6a279b01f538d",
       "mode": "transformed",
       "transform": "strip-gstack",
       "paths": {
@@ -96,7 +96,7 @@
     "cinetic": {
       "repo": "https://github.com/Leonxlnx/cinetic.git",
       "branch": "main",
-      "sha": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+      "sha": "07e41b240ad41e3831732b2257e491882b6c4ef3",
       "mode": "1:1",
       "paths": {
         "cinetic": "skills/cinetic",
@@ -116,7 +116,7 @@
     "anthropic": {
       "repo": "https://github.com/anthropics/skills.git",
       "branch": "main",
-      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "mode": "1:1",
       "paths": {
         "frontend-design": "skills/frontend-design",
@@ -132,7 +132,7 @@
         "better-colors": "skills/better-colors"
       },
       "licenseFile": "LICENSE",
-      "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+      "sha": "0c1a63218beb7600046ab5e8b5bd6b6518468a36"
     },
     "ibelick": {
       "repo": "https://github.com/ibelick/skills.git",
