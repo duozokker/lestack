@@ -30,4 +30,5 @@ List the 3–7 invariants that must NEVER break in this codebase (money/math acc
 
 - Run full local verification suite (typecheck, unit, `tear`, E2E).
 - Use `sol-loop` / `full-send` when appropriate; if remote CI stalls on an infra issue while local verification is 100 % green, report the local proof clearly and proceed per repo policy.
+- Pass `clean-handoff`; bug hunts leave servers, browsers and databases behind.
 - End with a crisp table: **Confirmed Bugs Found & Fixed** (`file:line`, root cause, replay/test proof) + **Deploy/Commit status**.

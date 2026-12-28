@@ -6,6 +6,7 @@ Copy to `design/DONE.md`. Strike anything out of scope with a one-line reason; p
 - [ ] Opens in a clean browser/session and serves the exact built revision
 - [ ] Old brand, stale copy and dead placeholders are gone
 - [ ] Release matches the requested mode (local / preview / Full Stop PR / Full Send merge)
+- [ ] `clean-handoff` passed; whatever keeps running is named with its reason
 
 **A stranger succeeds**
 - [ ] First real value in under 60 seconds without instructions

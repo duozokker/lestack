@@ -6,12 +6,12 @@
 - **Fix the class.** One example stands for the whole class: fix siblings too. Corrected twice? The stack is the bug: `harness-lab`, Learn mode.
 - **Look before building.** For new products or big bets, check prior art on GitHub/web and project history (`ten-steps-back`) first. Trust running code over old docs.
 - **Verify cold.** Exercise phone and desktop as a first-time user before claiming done. Show the running app; a new app or larger visible change gets a short real-UI video, never text slides.
-- **Check what hangs on it.** Before editing or deleting, resolve the real target (`readlink -f`). Before deleting, check running processes, ignored files (`git status --ignored`) and stacked PRs (retarget them). Keep what is in use (a busy worktree stays whole), clear the rest, report both.
+- **Check what hangs on it.** Before editing or deleting, resolve the real target (`readlink -f`). Before deleting, check running processes, ignored files (`git status --ignored`) and stacked PRs (retarget them). Keep what is in use (a busy worktree stays whole), clear the rest, report both. Before every handoff, pass `clean-handoff`.
 - **Green expires.** A passing run counts only for the exact head and base it ran on. Merge one PR at a time: update, wait, merge.
-- **Secrets stay unread.** Never print credential files raw. List field names first, then extract only the non-secret fields you need.
+- **Secrets stay unread.** Never print credential files raw. List field names first, then extract only non-secret fields.
 - **Delegate cleanly.** Follow [MODELS.md](MODELS.md) over skills. One design integrator, named in `design/VISION.md`; others obey it, only log wishes in `design/FEEDBACK.md`.
 - **Less.** Fewer clicks, words, screens and rules. Hide advanced power one click away without deleting capability.
-- **Release boundaries.** `Full Stop` ends at a reviewable PR. `Full Send` includes merge within granted permissions. Otherwise deliver locally; keep other branches and worktrees unless cleanup was asked.
+- **Release boundaries.** `Full Stop` ends at a reviewable PR. `Full Send` includes merge within granted permissions. Otherwise deliver locally; others' branches and worktrees stay.
 
 **Triggers:** “erst zeigen” → `dial-in` · “ganze App / eine App erstellen” → `build-full-app` · “Computer Use Prompt / Keys & Domain holen” → `computer-use-handoff` · “einfacher / Zero friction loop” → `zero-friction` · “10 Schritte zurück / abgedriftet” → `ten-steps-back` · “finde alle Bugs” → `ship-verify` · “Video” → `founder-video` · agents/MCPs → `harness-architect`, `harness-deslop`, `tool-smith` · unsure → `ask-leo`. *(Dictation: “Troll” = Trawl, “Reaper” = `tear`, “ChatCN” = shadcn, “Cynetic” = `cinetic`.)*
 

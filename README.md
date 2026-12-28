@@ -6,7 +6,7 @@ A compact, zero-slop skill stack for **AI harnesses**, **zero-friction UX**, **i
 
 ```text
 lestack/
-├── skills/        # 15 lean, original skills (≤ 75 lines each)
+├── skills/        # 16 lean, original skills (≤ 75 lines each)
 ├── vendor/        # Curated upstream skills (auto-synced via upstream.json)
 ├── starter/       # Personal Home Repo rules (AGENTS.md, CLAUDE.md, MODELS.md)
 ├── scripts/       # sync.mjs, validate.mjs, install.mjs (+ --rules), transforms/
@@ -31,6 +31,7 @@ lestack/
 | `harness-lab` | Blinded subagent dogfooding, calibrated judges, `pass^3`, SkillOpt / Harvey loops, and **Learn mode**: repeated corrections become one proven change to an existing rule or skill |
 | `founder-video` | Founder Briefing (3–6 min), Social Demo & muted Landing Loop + mandatory listen-through & frame QA |
 | `ship-verify` | Non-believer repro + Formal Verification + `anomalyco/tear` + live E2E |
+| `clean-handoff` | Handoff gate (`clean-handoff.mjs`): exits 0 only when the agent's own processes, containers, worktrees and temp directories are gone; clears at most one provably dead old leftover per run |
 | `hillclimb` | Multi-judge blinded A/B optimization (Quality, Simplification/UX, Benchmark) |
 
 ### 2. Synced Upstream Skills (`vendor/`, via `upstream.json`)
@@ -54,6 +55,7 @@ node scripts/install.mjs --rules --uninstall  # byte-preserving removal
 ```bash
 npm run sync:update    # Pull latest upstream skills + pin SHAs + copy licenses + strip gstack
 npm run validate       # Validate frontmatter, links, size budgets, no model names in skills, zero gstack leftovers
+npm test               # Exercise the clean-handoff gate against throwaway repos and a docker stub
 npm run install:dry    # Preview skill symlinks across Claude, Codex, Agents, OpenCode, Gemini
 npm run install:skills # Symlink all skills into your local agent harnesses
 npm run status         # Check linked skills
