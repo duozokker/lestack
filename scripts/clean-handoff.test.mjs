@@ -16,7 +16,7 @@ let n = 0;
 
 // Built once and copied: a pushed repo.
 const seed = join(base, "seed");
-execFileSync("git", ["init", "-q", "--bare", join(base, "origin.git")]);
+execFileSync("git", ["init", "-q", "--bare", "-b", "main", join(base, "origin.git")]);
 execFileSync("git", ["init", "-q", "-b", "main", seed]);
 writeFileSync(join(seed, ".gitignore"), "node_modules\n.env\n");
 git(seed, "add", "."); git(seed, "commit", "-qm", "init");
@@ -101,6 +101,10 @@ test("containers: only by ID, only with this session's label, volumes stay", () 
   assert.equal(w.gate("--stop", ID("a").slice(0, 12), "--apply").code, 0);
   assert.equal(w.docker(), `stop ${ID("a")}\nrm ${ID("a")}\n`);
   assert.match(w.gate("--labels").out, new RegExp(`agent.worktree=${w.repo} --label agent.run=test-`));
+});
+
+test("a container with only the session label still counts", () => {
+  assert.match(world([{ Id: ID("a"), run: "MINE", running: true }]).gate().out, /LEFT +container aaaaaaaaaaaa/);
 });
 
 test("a blind spot in docker never reads as clean and removes nothing", () => {

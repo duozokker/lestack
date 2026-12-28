@@ -341,7 +341,7 @@ const judge = (id, what) => {
 };
 if (!linux || !ids.length) { say("UNCHECKED", `processes: ${linux ? `no session ID; export AGENT_RUN_ID before starting anything` : "needs Linux /proc"}`); unchecked++; }
 for (const p of (opt.apply && linux ? ownProcesses(snapshot()) : procs).values()) if (!done.has(`p${p.pid}`)) judge(String(p.pid), `process ${p.pid} ${p.name} (+${p.tree.length - 1} children) in ${p.cwd}`);
-for (const c of boxes) if (!done.has(`c${c.id}`) && c.own) judge(c.id.slice(0, 12), `container ${c.id.slice(0, 12)} ${c.name}${c.running ? "" : " (exited)"}`);
+for (const c of found) if (!done.has(`c${c.id}`) && c.own) judge(c.id.slice(0, 12), `container ${c.id.slice(0, 12)} ${c.name}${c.running ? "" : " (exited)"}`);
 // Worktrees also straight from git, so one that was moved is still found.
 for (const dir of new Set([...claims(), ...trees.map((w) => real(w.path)).filter((d) => RUN && existsSync(d) && claimed(d) === RUN)])) if (!done.has(dir)) judge(dir, `directory ${dir}`);
 
