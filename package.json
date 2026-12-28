@@ -7,7 +7,8 @@
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "sync:update": "node scripts/sync.mjs --update",
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && npm test",
+    "test": "node --test scripts/clean-handoff.test.mjs",
     "install:skills": "node scripts/install.mjs",
     "install:dry": "node scripts/install.mjs --dry-run",
     "install:rules": "node scripts/install.mjs --rules",

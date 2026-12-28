@@ -40,6 +40,7 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 - **Ship end-to-end:** `full-send` *(merge)* or `full-stop` *(PR only)* *(tstack)*.
 - **Cross-model review & deep codebase planning:** `sol-loop` · `council` *(tstack)* · `improve` *(shadcn advisor-executor plans)*.
 - **PR hygiene:** `file-pr`, `babysit-pr`, `modernize`, `takeover`, `catch-up` *(tstack)*.
+- **Leave nothing running before handoff:** `clean-handoff` *(gate for own processes, containers, worktrees, temp)*.
 - **Deep bug hunt:** `ship-verify` + `tear` + `diagnosing-bugs`.
 
 ## 4. Communication Style
