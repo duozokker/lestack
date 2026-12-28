@@ -196,6 +196,23 @@ test("a stranger's claim protects an old worktree only while its session lives",
   process.kill(p.pid, "SIGKILL"); w.gate("--apply"); assert.ok(!existsSync(path));
 });
 
+test("a claimed parent never takes a sibling's claimed folder or a commit only a tag knows", () => {
+  const w = world(), dir = join(w.dir, "outer"), sub = join(dir, "inner"), clone = join(w.dir, "tagged"), mine = w.env.AGENT_RUN_ID;
+  mkdirSync(sub, { recursive: true }); execFileSync("git", ["clone", "-q", join(base, "origin.git"), clone]);
+  assert.equal(w.gate("--claim", dir, "--claim", clone).code, 0);
+  w.env.AGENT_RUN_ID = `${mine}-sibling`; assert.equal(w.gate("--claim", sub).code, 0); w.env.AGENT_RUN_ID = mine;
+  assert.match(w.gate("--remove", dir, "--apply").out, /REFUSED.*claimed by another session/); assert.ok(existsSync(sub));
+  git(clone, "checkout", "-q", "--detach"); git(clone, "commit", "-q", "--allow-empty", "-m", "x"); git(clone, "tag", "only"); git(clone, "checkout", "-q", "main");
+  assert.match(w.gate("--remove", clone, "--apply").out, /REFUSED.*unpushed/); assert.ok(existsSync(clone));
+});
+
+test("old leftover: --keep wins, a moved claimed worktree is still found", () => {
+  const w = world([{ Id: ID("d"), label: "/gone/x" }]), path = w.worktree("wt", 0), to = join(w.dir, "moved");
+  assert.equal(w.gate("--keep", `${ID("d")}=evidence`, "--apply").code, 0); assert.equal(w.docker(), "");
+  assert.equal(w.gate("--claim", path).code, 0); git(w.repo, "worktree", "move", path, to);
+  assert.match(w.gate().out, new RegExp(`LEFT +directory ${to}`));
+});
+
 test("--dry-run writes nothing", () => {
   const w = world(), dir = join(w.dir, "d"); mkdirSync(dir);
   assert.equal(w.gate("--claim", dir, "--dry-run").code, 2); assert.equal(w.gate("--claim", dir).code, 0);

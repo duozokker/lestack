@@ -183,7 +183,7 @@ function whyKeepRepo(dir, { everyBranch = false, own = false } = {}) {
     const odd = ignored.find((f) => !f.split("/").some((part) => CACHE.test(part) || (own && OUTPUT.test(part))));
     if (odd) return `ignored file ${odd} exists only here`;
     if (!git(dir, "for-each-ref", "--count=1", "refs/remotes").trim()) return "no remote";
-    if (git(dir, "rev-list", "--count", "HEAD", ...(everyBranch ? ["--branches"] : []), "--not", "--remotes").trim() !== "0") return "unpushed commits";
+    if (git(dir, "rev-list", "--count", "HEAD", ...(everyBranch ? ["--all"] : []), "--not", "--remotes").trim() !== "0") return "unpushed commits";
     if (everyBranch && git(dir, "stash", "list").trim()) return "stash entries";
     const admin = git(dir, "rev-parse", "--absolute-git-dir").trim();
     if (["rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "BISECT_LOG"].some((f) => existsSync(join(admin, f)))) return "git operation in progress";
@@ -219,16 +219,18 @@ function whyKeepTemp(path) {
   if (st.uid !== process.getuid()) return "belongs to another user";
   if (attempt(() => readFileSync("/proc/self/mountinfo", "utf8"), "").split("\n").some((l) => inside(l.split(" ")[4] ?? "", path))) return "contains a mount";
   const repos = [];
-  let bare = "";
+  let bare = "", foreign = "";
   const walk = (dir) => {
     const list = readdirSync(dir, { withFileTypes: true }), names = new Set(list.map((e) => e.name));
     if (names.has("HEAD") && names.has("objects") && names.has("refs")) { bare = dir; return; }
+    if (dir !== path && (names.has(".git") || names.has(`.${MARK}`)) && ![RUN, ""].includes(claimed(dir))) foreign = dir;
     for (const e of list) {
       if (e.name === ".git") repos.push(dir);
       else if (e.isDirectory() && e.name !== "node_modules") walk(join(dir, e.name));
     }
   };
   try { walk(path); } catch { return "contains something unreadable"; }
+  if (foreign) return `${foreign} is claimed by another session`;
   if (bare) return `contains the bare repository ${bare}`;
   for (const r of repos) {
     if (!lstatSync(join(r, ".git")).isDirectory()) return `contains linked worktree ${r}; remove that first`;
@@ -272,6 +274,7 @@ if (opt.claim.length) {
 
 // --- act on what was named ------------------------------------------------------------------------
 const verb = opt.apply ? "CLEANED" : "WOULD";
+const keepReason = (id) => [...opt.keep].find(([k]) => k === id || (/^[0-9a-f]{12}$/.test(id) && k.startsWith(id)) || (id.startsWith("/") && real(k) === id))?.[1];
 const refuse = (what, why) => { say("REFUSED", what, `(${why})`); left++; };
 const linux = existsSync("/proc/self/environ");
 const all = linux ? snapshot() : new Map();
@@ -319,9 +322,9 @@ for (const arg of opt.remove) {
 // --- one old leftover: only what cannot belong to a live agent and cannot lose data -------------------
 const old = [
   // Without --force docker itself refuses to remove a container that is running or was restarted meanwhile.
-  ...boxes.filter((c) => !c.running && !existsSync(c.path) && days(Math.max(c.created, c.ended || 0)) >= 1)
+  ...boxes.filter((c) => !c.running && !keepReason(c.id.slice(0, 12)) && !existsSync(c.path) && days(Math.max(c.created, c.ended || 0)) >= 1)
     .map((c) => ({ what: `exited container ${c.id.slice(0, 12)} ${c.name}, its worktree is gone`, go: () => run("docker", ["rm", c.id]) })),
-  ...trees.filter((w) => !done.has(real(w.path)) && claimed(w.path) !== RUN && !whyKeepWorktree(w, OLD_DAYS) && !ownerAlive(w.path))
+  ...trees.filter((w) => !done.has(real(w.path)) && !keepReason(real(w.path)) && claimed(w.path) !== RUN && !whyKeepWorktree(w, OLD_DAYS) && !ownerAlive(w.path))
     .map((w) => ({ what: `worktree ${w.path}, clean, pushed and unused for ${OLD_DAYS} days`, go: () => { const p = real(w.path); if (whyKeepWorktree(w, OLD_DAYS) || retire(p, w, (a) => whyKeepRepo(a) || inUse(a) || (ownerAlive(a) ? "its session is alive" : ""))) throw 0; } })),
 ];
 if (old.length) {
@@ -332,14 +335,15 @@ for (const c of boxes.filter((c) => c.running && !existsSync(c.path))) say("REPO
 // --- the gate -----------------------------------------------------------------------------------------
 const next = [];
 const judge = (id, what) => {
-  const why = [...opt.keep].find(([k]) => k === id || (/^[0-9a-f]{12}$/.test(id) && k.startsWith(id)) || (id.startsWith("/") && real(k) === id))?.[1];
+  const why = keepReason(id);
   if (why) return say("KEPT", what, `(${why})`);
   say("LEFT", what); next.push(id); left++;
 };
 if (!linux || !ids.length) { say("UNCHECKED", `processes: ${linux ? `no session ID; export AGENT_RUN_ID before starting anything` : "needs Linux /proc"}`); unchecked++; }
 for (const p of (opt.apply && linux ? ownProcesses(snapshot()) : procs).values()) if (!done.has(`p${p.pid}`)) judge(String(p.pid), `process ${p.pid} ${p.name} (+${p.tree.length - 1} children) in ${p.cwd}`);
 for (const c of boxes) if (!done.has(`c${c.id}`) && c.own) judge(c.id.slice(0, 12), `container ${c.id.slice(0, 12)} ${c.name}${c.running ? "" : " (exited)"}`);
-for (const dir of claims()) if (!done.has(dir)) judge(dir, `directory ${dir}`);
+// Worktrees also straight from git, so one that was moved is still found.
+for (const dir of new Set([...claims(), ...trees.map((w) => real(w.path)).filter((d) => RUN && existsSync(d) && claimed(d) === RUN)])) if (!done.has(dir)) judge(dir, `directory ${dir}`);
 
 if (next.length) console.log("\nYours: --stop <id> or --remove <path>, then --apply. Needed, or started by your parent agent: --keep <id>=<reason>");
 if (opt.apply && !claims().length) rmSync(LIST, { force: true });
