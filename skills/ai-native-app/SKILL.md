@@ -7,7 +7,7 @@ description: Design low-friction, AI-native products that people and their agent
 
 **Core rule:** The person says once what they want. The agent does the work, the product keeps the context, and either of them can continue anywhere.
 
-Only growth or search visibility for something that exists? Read [growth.md](growth.md) and skip the rest.
+Only growth, SEO or search visibility? Read [growth.md](growth.md) and skip the rest.
 
 ## 1. Choose where the person works
 
