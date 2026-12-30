@@ -41,7 +41,7 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 ## 3. Shipping, Audits & Bug Hunting
 
 - **Ship end-to-end:** `full-send` *(merge)* or `full-stop` *(PR only)* *(tstack)*.
-- **Cross-model review & deep codebase planning:** `sol-loop` · `council` *(tstack)* · `improve` *(shadcn advisor-executor plans)*.
+- **Cross-model review & deep codebase planning:** `sol-loop` · `council` *(tstack; seats and debate as in `MODELS.md`)* · `improve` *(shadcn advisor-executor plans)*.
 - **PR hygiene:** `file-pr`, `babysit-pr`, `modernize`, `takeover`, `catch-up` *(tstack)*.
 - **Deep bug hunt:** `ship-verify` + `tear` + `diagnosing-bugs`.
 

@@ -5,14 +5,14 @@ description: Find good open-source code, copy it into the product and adapt it i
 
 # Open source first
 
-**Core rule:** Copy working code from a good repo and change it to fit. MIT, ISC, BSD (2- or 3-clause) and Apache-2.0 give everyone permission to copy, change and sell the code, from one function to a whole app; in return you keep the copyright and licence notice. Your own version “inspired by” such code is the exception: only when no code you may copy does the job or a large part of it, even after changes.
+**Core rule:** Copy working code from a good repo and change it to fit. Permissive licences such as MIT, Apache-2.0, BSD, ISC, 0BSD, Unlicense and CC0 give everyone permission to copy, change and sell the code, from one function to a whole app. Always keep the copyright and licence notice, even where the licence does not ask for it. Your own version “inspired by” such code is the exception: only when no code you may copy does the job or a large part of it, even after changes.
 
 ## 1. Search by part
 
 Do this before building and before paying for a service. First write your examples and hard cases as tests with expected results; every candidate gets the same ones. Split the job into parts (board, queue, sign-in, editor). For each part name the market leader as the quality bar, then look for code in this order: the project and its installed packages, the user's other repos, the platform's own library, GitHub, package registries.
 
 ```bash
-gh search repos "<what it does>" --license mit --license apache-2.0 --license bsd-2-clause --license bsd-3-clause --license isc --archived=false --sort stars --json fullName,description,stargazersCount,pushedAt
+gh search repos "<what it does>" --license mit --license apache-2.0 --license bsd-2-clause --license bsd-3-clause --license isc --license 0bsd --license unlicense --license cc0-1.0 --archived=false --sort stars --json fullName,description,stargazersCount,pushedAt
 gh search code "<distinctive API, format or error text>" --language <language>
 ```
 
@@ -22,10 +22,10 @@ Search the function in three wordings, plus “open source <leader> alternative�
 
 | What you find | What you may do |
 |---|---|
-| **MIT, ISC, BSD-2/3-Clause, Apache-2.0** | Copy, change, port and sell: files, modules or the whole app. Keep the notices (§4). |
-| **0BSD, Unlicense, CC0** | They ask for even less than the row above, but ask the owner once before the first copy. Then copy the same way, log the origin and keep the licence text. CC0 grants no patent rights. |
+| **Permissive: MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Unlicense, CC0** | Copy, change, port and sell without asking: files, modules or the whole app. Keep the notices (§4). 0BSD, Unlicense and CC0 require none; log the origin and keep the licence text anyway. CC0 grants no patent rights. |
+| **Other standard permissive licences: free use, change, redistribution and sale, with duties limited to notices, credit and marking changes (Zlib, BSL-1.0, …)** | The same. Read, log and fulfil every duty before copying. |
 | **No licence, own wording, “source available”, GPL, AGPL** | First look for a permissive alternative. If there is none: inspiration only. Leave its source closed; use the product, read its docs, note the behaviour and build from your notes. If you already saw the source, give the notes to a fresh session. |
-| **Anything else (MPL, LGPL, …)** | Do not copy; first look for a permissive alternative. Using it unmodified as a direct dependency is the owner's decision, and only if the licence allows commercial use; name the duty in one sentence. Packages that only come along: §4, step 6. |
+| **Anything that asks for more (MPL, LGPL, …)** | Do not copy; first look for a permissive alternative. Using it unmodified as a direct dependency is the owner's decision, and only if the licence allows commercial use; name the duty in one sentence. Packages that only come along: §4, step 6. |
 
 - **Read the licence file at the commit you take,** then file headers, the package manifest and subfolders. One repo can mix licences: [Twenty](https://github.com/twentyhq/twenty/blob/main/LICENSE) has AGPL, commercial and MIT parts. GitHub's label is a [guess from one file](https://docs.github.com/en/rest/licenses/licenses); `NOASSERTION` means unread, not free. “A OR B” lets you choose: take the permissive one. A licence named only in the manifest, with no text in the repo, is unclear.
 - **Public is not licensed.** Without a licence, [default copyright applies](https://choosealicense.com/no-permission/). Code that the repo itself copied keeps its first licence, so follow it to the origin. A project that left a permissive licence can still be taken at its last permissive commit; pin it and say so.
