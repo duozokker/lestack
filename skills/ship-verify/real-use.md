@@ -4,7 +4,7 @@ Parts can all be green while a person cannot do the first thing. Start this with
 
 ## 1. Walk every action that changes something
 
-List them from the screens, commands and tools. Do each one in the real client against your own running copy of the real server, with made-up data and outside services in test mode, so no real person gets a mail or a bill. Read the result back another way (API, second client), restart that copy and look again. Sample data and mocks prove the picture, not the action.
+List them from the screens, commands and tools. Do each one in the real client against your own running copy of the real server, with made-up data and outside services in test mode, so no real person gets a mail or a bill. Read the result back another way (API, second client), restart that copy and look again. Sample data and mocks prove the picture, not the action. Test the joins too: run each part as its own process, as shipped, start a second one and restart in the middle of a job.
 
 Keep the list in the done checklist, one row each: `action | platform and state | owner | expected result | proof and commit | gap`. Replay the affected rows after every merge.
 
@@ -18,14 +18,14 @@ Testers are fresh agents or people. A role gets the product and its task, no cod
 | **Hands and eyes** | Real window, mouse and keyboard. Moves the pointer in steps, drags and lets go outside, right-clicks at the edges, presses every shortcut on every screen. Small and large window, light and dark. | Cut-off buttons, overlaps, a key that acts on the wrong item |
 | **Returning person** | Old version and old data installed, second computer, expired sign-in, two windows; data migration and the way back on a realistic copy without real client data | Failed updates, lost data, links that only work on one machine |
 | **Real agents** | Each supported client, weakest to strongest model, given only the line to paste. Count starts and messages: twice is as bad as never. A scripted model tests only the transport, not the understanding. Blinding: `harness-lab` | Unclear tool texts, sessions that never wake |
-| **Bad day** | Kill your own test process before, during and after a write; offline, slow server, double click, realistic amount of data; full disk only in a container or small test volume | Lost or doubled work, slowness |
+| **Bad day** | Kill your own test process before, during and after a write; hand a running job to a second process: exactly one result; offline, slow server, double click, realistic amount of data; full disk only in a container or small test volume | Lost or doubled work, slowness |
 | **Outsider** | Other account, removed member, old link, agent key in place of a person | Access that is too wide |
 
 Pick the roles the change can hurt. A first release needs all that apply.
 
 ## 3. Keep one story as a test
 
-Write the product's main promise as one short black-box test, by someone who did not build it: real server, real client, outcome counted. Break the product on purpose in a few places; the test must go red each time. If a clever test misses a fault that a simple one catches, keep the simple one. Fewer tests that can fail beat many that cannot.
+Write the product's main promise as one short black-box test, by someone who did not build it: real server, real client, outcome counted. Break the product on purpose in a few places; the test must go red each time. If a clever test misses a fault that a simple one catches, keep the simple one. A product that works on things outside it (websites, files, devices) also needs a list of real targets with known answers, plus some its builders never saw.
 
 ## 4. Turn a finding into a fix
 

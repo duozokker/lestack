@@ -4,16 +4,16 @@ The person pastes one line, clicks one link and gets a result in the same chat. 
 
 ## 1. One paste
 
-- **One line to paste** points to one short Markdown page (`/setup.md`, linked from `llms.txt`). Branch at the top: a shell, only a connector screen (give that app's add link and the next click), or no person present (report the state and stop).
+- **One line to paste** points to one short Markdown page (`/setup.md`, public, linked from the site and `llms.txt`). Branch at the top: a shell, only a connector screen (give that app's add link and the next click), or no person present (report the state and stop).
 - **Each step has an exact command, a success check and a next move on failure,** so a small model gets through too. A config that cannot be written never holds back the sign-in link; print the entry to add.
-- **Say who runs the service, what it can access, what stays installed for later chats and how to undo it.** Careful agents refuse pages that hide this. An agent that was only asked about the product offers "Shall I set this up for you?" and starts after a yes.
+- **Say who runs the service, what it can access, what stays installed for later chats and how to undo it.** Careful agents refuse pages that hide this. The site says, for people and agents alike, that an agent can do the setup after one yes; one that was only asked about the product may then offer it.
 - **Running it again installs, repairs or updates only your own entry,** after a backup. Undo removes that entry and revokes the access. Pin the release you download and verify its checksum before running it.
 - **First result without a restart.** Many clients load new servers only at the next start, so give the setup helper a way to run the first call now.
 - See: [Sonde's agent setup](https://github.com/duozokker/sonde/blob/main/docs/agent-setup.md) (steps, dry run, uninstall), [Trawl's setup page](https://trawlmcp.com/setup.md) (whole flow).
 
 ## 2. Sign-in from any machine
 
-- **Assume the browser is on another device.** The base is a link plus a code to compare, while the helper polls at the interval the server sets ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)). A return to `127.0.0.1` may run beside it, never instead of it: detecting "remote" fails in containers and long sessions.
+- **Assume the browser is on another device.** The base is a link plus a code to compare, while the helper polls at the interval the server sets ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)): five seconds if it sets none, five more after each `slow_down`, longer after timeouts, and an end on denial or expiry. A return to `127.0.0.1` may run beside it, never instead of it: detecting "remote" fails in containers and long sessions.
 - **Only the person approves, once.** The page shows app, computer, access and code. Opening it changes nothing, because link previews open it too; the button's POST checks origin, CSRF token, nonce and expiry. The agent never opens the link and never asks for passwords, keys or cards. Tokens stay in a private file or the environment.
 - **People click late.** Keep the way back to the waiting job open for about a week, less where approval opens money or private records. Opening it grants nothing. If the short-lived code has expired, the job stays and a click starts a fresh sign-in, whose new code the agent shows again for comparison.
 - See: [Zack's connector spec](https://github.com/duozokker/zack/blob/main/docs/CONNECTOR_SPEC.md) (device flow, consent page).
@@ -43,7 +43,7 @@ The person pastes one line, clicks one link and gets a result in the same chat. 
 
 ## 6. Where people come from and stop
 
-- **Let the source travel with the paste** (`setup.md?from=CHANNEL`, handed on to the sign-in request). It names a channel, never a person. Unknown is better than guessed; one optional "How did you hear about us?" fills gaps.
+- **Let the source travel with the paste** (`setup.md?from=CHANNEL`, handed on to the sign-in request). It names a channel, never a person. Such addresses send `X-Robots-Tag: noindex` and stay out of the sitemap. Unknown is better than guessed; one optional "How did you hear about us?" fills gaps.
 - **Count on the server:** setup read, link issued, opened, approved, first result, limit reached, paid, back another day. For drop-off count each step once per sign-in request within a fixed window, then drop that ID and keep totals. Raw page reads and setup attempts are not people; count returning users only by approved account, otherwise call the number unknown.
 - Leave out bots, opt-outs, inputs and very small groups. No cookies does not mean no privacy law: state what you store and have it checked.
 - See: [Trawl's privacy page](https://trawlmcp.com/privacy.md) (short retention, counts, opt-out signals).

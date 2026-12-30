@@ -1,6 +1,6 @@
 ---
 name: ai-native-app
-description: Design low-friction, AI-native products that people and their agents use together. Covers one-paste setup, sign-in, payment and feedback in the chat, handing work between people, agents and devices, and a measured growth loop. Use for new AI apps, MCP products and agent platforms, and on “ein Prompt und es läuft”, “Agents sollen sich selbst onboarden”, “mehr Nutzer”.
+description: Design low-friction, AI-native products that people and their agents use together. Covers one-paste setup, sign-in, payment and feedback in the chat, handing work between people, agents and devices, and a measured growth loop. Use for new AI apps, MCP products and agent platforms, and on “ein Prompt und es läuft”, “Agents sollen sich selbst onboarden”, “mehr Nutzer”, “SEO”, “mehr Sichtbarkeit”.
 ---
 
 # AI-native app
