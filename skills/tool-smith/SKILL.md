@@ -7,6 +7,8 @@ description: Design and build tools, CLIs, and MCP servers specifically for AI a
 
 **Core rule:** Tools for LLMs are not REST wrappers for software engineers. Build the **fewest, sharpest desk tools** that expand what the agent can perceive or safely act on.
 
+**Will people use it through their own agents?** This skill shapes the tools; [ai-native-app](../ai-native-app/SKILL.md) shapes everything around them, from the pasted line to payment and feedback.
+
 ## 1. The Affordance Test
 
 Before adding any tool, answer two questions:

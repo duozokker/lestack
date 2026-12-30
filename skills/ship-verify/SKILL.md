@@ -17,7 +17,7 @@ List the 3–7 invariants that must NEVER break in this codebase (money/math acc
 
 1. **Formal Verification:** Model critical state machines, access rules, or financial/scheduling invariants formally (Z3 / SMT / exhaustive state check) to find unreachable states, race conditions, or contradictory transitions.
 2. **Model-Based & Property Testing (`tear` / "Reaper"):** Load the `tear` skill (`anomalyco/tear`) when installed. Write focused `*.tear.ts` / PBT models driving the **real app** under shuffled concurrency and shrunk inputs. Prove the test catches a planted bug first, then capture exact replay tokens (`tpbt1_…` / `tpbt2_…`) for every real failure.
-3. **Live E2E & Semantic Check:** Drive the real surface (Playwright browser / CLI / API) as a first-time user. Hunt contradictions on screen (header vs. counts, silent `return None`, wrong labels, buttons doing more/less than claimed).
+3. **Live E2E & Semantic Check:** Drive the real surface (Playwright browser / CLI / API) as a first-time user. Hunt contradictions on screen (header vs. counts, silent `return None`, wrong labels, buttons doing more/less than claimed). Roles and proof on the delivered build: [real-use.md](real-use.md).
 
 ## 3. Fix only confirmed bugs (zero slop)
 

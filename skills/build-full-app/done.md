@@ -10,8 +10,10 @@ Copy to `design/DONE.md`. Strike anything out of scope with a one-line reason; p
 **A stranger succeeds**
 - [ ] First real value in under 60 seconds without instructions
 - [ ] Phone and desktop viewports verified; zero overflow or broken navigation
+- [ ] Every action that changes data done in the real client against an own copy of the real server (outside services in test mode), read back another way, still there after a restart; after a release, the live version matches the merged commit
 - [ ] Low-friction sign-in (or zero-auth start); resettable demo data clearly labelled
 - [ ] Empty, slow, broken and reconnect states offer the next useful action
+- [ ] Feedback and bug reports can be sent from where people get stuck, even signed out; they see and approve what is sent
 
 **Payments & external boundaries (if applicable)**
 - [ ] Displayed price matches checkout; pay, return, change and cancel exercised in test mode
@@ -28,5 +30,5 @@ Copy to `design/DONE.md`. Strike anything out of scope with a one-line reason; p
 - [ ] Rendered HTML crawlable with sitemap and accurate structured data (`openaeo` if requested)
 
 **Video & launch assets**
-- [ ] Short video of the real UI delivered (landing loop, public demo and founder briefing if requested); each watched/listened in full (frame + audio QA)
+- [ ] Videos of the current real UI delivered: briefing and demo for a new app or major change, otherwise one progress clip (landing loop if requested); each watched/listened in full (frame + audio QA)
 - [ ] Social/launch drafts delivered locally; nothing published without explicit authorization

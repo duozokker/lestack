@@ -6,7 +6,7 @@ A compact, zero-slop skill stack for **AI harnesses**, **zero-friction UX**, **i
 
 ```text
 lestack/
-├── skills/        # 15 lean, original skills (≤ 75 lines each)
+├── skills/        # 18 lean, original skills (≤ 75 lines each)
 ├── vendor/        # Curated upstream skills (auto-synced via upstream.json)
 ├── starter/       # Personal Home Repo rules (AGENTS.md, CLAUDE.md, MODELS.md)
 ├── scripts/       # sync.mjs, validate.mjs, install.mjs (+ --rules), transforms/
@@ -20,6 +20,9 @@ lestack/
 | `ask-leo` | Zero-context-load router across the full stack (`/ask-leo`) |
 | `dial-in` | Clickable HTML prototypes (`board.html` + `taste.md` + `design.md`) → freeze `design/approved.html` + `VISION.md` contract |
 | `build-full-app` | End-to-end product delivery: exhaust local CLIs, Zero-Friction Loop, multi-tier agent test, launch kit, Full Stop PR vs Full Send merge |
+| `open-source-first` | Copy good open-source code and adapt it instead of rebuilding it: search, licence gate (permissive ones such as MIT, Apache-2.0, BSD, ISC, 0BSD, Unlicense, CC0), quality bar, notices kept |
+| `ai-native-app` | Design products people and their agents use together: one paste, sign-in, payment and feedback in the chat (`self-serve.md`), context that travels, weekly growth loop (`growth.md`) |
+| `swarm` | One large job, many agents, one integrator: frozen seams, owned files, page-long briefs, machine and CI limits, cross-family review, joined merges, clean finish |
 | `computer-use-handoff` | Generate one goal-driven copy-paste prompt for a laptop Computer-Use agent (domains, portal keys, DNS/OAuth/Stripe, secure secret sinks, closed loop) |
 | `zero-friction` | Apple AirPods 1-click simplification, measured journeys (`journeys.md`), iterative **Zero-Friction Loop & UX Hillclimb** |
 | `ui-rebalance-gate` | Place new features by the job they do on the screen instead of stacking them on top; count against the last approved state so drift over many prompts shows, then a cold read by a judge who sees only the screenshot |

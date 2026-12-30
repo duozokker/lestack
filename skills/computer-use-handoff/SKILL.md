@@ -9,7 +9,7 @@ Turn remaining external/browser setup steps into **one copy-paste-ready prompt**
 
 ## 1. Scope to genuine portal blockers
 
-Resolve release mode first (default local; `Full Stop` leaves production untouched). Provision only explicitly authorized targets within scope on this machine; put only genuine browser, portal or purchase steps into the handoff.
+Resolve release mode first (default local; `Full Stop` leaves production untouched). Provision only explicitly authorized targets within scope on this machine; put only genuine browser, portal or purchase steps into the handoff. If a single key is all that is missing, finish everything else first, then ask for it in a private input field or the provider's secret page, naming the exact key, rights and place.
 
 ## 2. Collect exact specs (no guesswork)
 
