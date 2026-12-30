@@ -7,7 +7,7 @@ description: Produce a studio-grade Founder Briefing walkthrough video (3–6 mi
 
 Produce studio-grade videos end-to-end without unnecessary follow-up questions. Never ship a video blind. A stranger must know within five seconds what the product does, then follow one real case from start to finish.
 
-Pick the mode from the user's request (default to **Founder Briefing** after major builds, **Social / Demo** for launch/LinkedIn/Reddit clips, **Progress Clip** for updates; a new app or major change gets the first two):
+Pick the mode from the user's request (default to **Founder Briefing** after major builds, **Social / Demo** for launch/LinkedIn/Reddit clips, **Progress Clip** for updates; a new app or major change gets both Founder Briefing and Social / Demo):
 
 ## Mode A: Founder Briefing Walkthrough (3–6 min)
 

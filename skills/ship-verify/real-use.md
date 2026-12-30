@@ -6,7 +6,7 @@ Parts can all be green while a person cannot do the first thing. Start this with
 
 List them from the screens, commands and tools. Do each one in the real client against your own running copy of the real server, with made-up data and outside services in test mode, so no real person gets a mail or a bill. Read the result back another way (API, second client), restart that copy and look again. Sample data and mocks prove the picture, not the action. Test the joins too: run each part as its own process, as shipped, start a second one and restart in the middle of a job.
 
-Keep the list in the done checklist, one row each: `action | platform and state | owner | expected result | proof and commit | gap`. Replay the affected rows after every merge.
+Keep the list in `design/DONE.md` or the run's own checklist, one row each: `action | platform and state | owner | expected result | proof and commit | gap`. Replay the affected rows after every merge.
 
 ## 2. Give the roles to fresh testers who built none of it
 

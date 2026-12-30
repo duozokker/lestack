@@ -1,11 +1,13 @@
 ---
 name: ai-native-app
-description: Design low-friction, AI-native products that people and their agents use together. Covers one-paste setup, sign-in, payment and feedback in the chat, handing work between people, agents and devices, and a measured growth loop. Use for new AI apps, MCP products and agent platforms, and on “ein Prompt und es läuft”, “Agents sollen sich selbst onboarden”, “mehr Nutzer”, “SEO”, “mehr Sichtbarkeit”.
+description: Design low-friction, AI-native products that people and their agents use together. Covers one-paste setup, sign-in, payment and feedback in the chat, handing work between people, agents and devices, and a measured growth loop. Use for new AI apps, MCP products and agent platforms, and on “ein Prompt und es läuft”, “Agents sollen sich selbst onboarden”, “mehr Nutzer”, “SEO”, “mehr Sichtbarkeit” for a product.
 ---
 
 # AI-native app
 
 **Core rule:** The person says once what they want. The agent does the work, the product keeps the context, and either of them can continue anywhere.
+
+Only growth or search visibility for something that exists? Read [growth.md](growth.md) and skip the rest.
 
 ## 1. Choose where the person works
 
