@@ -7,7 +7,7 @@ description: Simplify onboarding, workflows, agent products and UX to Apple AirP
 
 **AirPods test.** Can someone who missed the demo get a useful result without help? Aim for under 60 seconds from the real entry point to usable evidence. Track first preview and first real result separately.
 
-*(For recovering drifted product scope from past prompts, run `ten-steps-back` first. For visual exploration with clickable alternatives, use `dial-in`.)*
+*(For recovering drifted product scope from past prompts, run `ten-steps-back` first. For visual exploration with clickable alternatives, use `dial-in`. To design a new product around agents, start with `ai-native-app`; this skill measures and cuts what exists.)*
 
 ## 1. Measure the real journey
 

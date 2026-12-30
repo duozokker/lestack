@@ -45,6 +45,6 @@ A fresh judge gets **only the new screenshots** under neutral file names, no cod
 
 Still failing after three rounds: hand it over labelled failed. No separate judge: labelled unverified.
 
-Asked to rebalance without a new feature? Put every section through the question in step 1; the judge's answer then counts for every element.
+Asked to rebalance without a new feature? Put every section through the question in step 1; the judge's answer then counts for every element. For a whole app, also list each recurring thing (menu, list, form, dialog, accent colour) with every form it takes across screens, and keep one.
 
 Report per screen: `approved → now for each count | the judge's words | what moved where`, with both screenshots.

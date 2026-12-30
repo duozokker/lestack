@@ -11,7 +11,7 @@ description: Evaluate, dogfood, and iteratively optimize an AI harness, agent, t
 
 Before changing a single line of harness or skill code, assemble a frozen case set:
 - **Train split (~70 %):** Real cases + adversarial failure cases (the exact traps that break agents). The optimizer may inspect traces from this split.
-- **Held-out split (~30 %):** Never shown to the optimizer during tuning. Only used to accept/reject promotions and prevent overfitting.
+- **Held-out split (~30 %):** Never shown to the optimizer during tuning. Only used to accept/reject promotions and prevent overfitting. If the harness must work on many sites or formats, hold back whole sites and formats: a fix that names one of them is a special case, not progress.
 - **Metrics recorded every run:** `pass^3` (a case counts as passed only when 3/3 runs succeed — or `pass@k` where noted), median latency, total tokens, **prompt cache hit %**, total €/$ cost, and tool-call count.
 
 ## 2. Strict Blinding (kill the Observer Effect)

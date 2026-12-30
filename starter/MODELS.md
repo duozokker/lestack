@@ -1,6 +1,6 @@
 # Model Routing Sheet (Single Source of Truth)
 
-Update models here when new generations drop — never hardcode model names inside skills. Quality over speed. Where a skill names its own reviewer or worker model, this sheet wins.
+Update models here when new generations drop — never hardcode model names inside skills. Quality over speed. Last checked: 2026-12-30. If that is over a month ago, or a major model has come out since, say so in one line and offer to compare the sheet with independent rankings and your own finished work. Never switch it unasked. Where a skill names its own reviewer or worker model, this sheet wins.
 
 | Role | Default Model | Effort / Mode | Notes |
 |---|---|---|---|
@@ -16,5 +16,5 @@ Update models here when new generations drop — never hardcode model names insi
 **Design owner.** Named in line 1 of `design/VISION.md`, or of `design/agent-baseline.md` until a design is approved. Nobody named, and the user asked this session to build or design the product: take it if you run the orchestrator model, otherwise hand the design to one delegate that does. Write the name down before splitting work. Unless you are the recorded or explicitly assigned integrator, do what the user orders inside the contract, and log teammates' wishes and your own ideas instead of drafting or building them.
 
 **Every brief** (a subagent sees nothing else):
-- Its role's limits from the table, skill paths, fixed choices, ownership, proof, stop point.
+- Its role's limits from the table, skill paths (passed on again with every further handover), fixed choices, ownership, proof, stop point.
 - `Contract: design/VISION.md + design/approved.html. Integrator: <name>.` Then `You own design.` or `You do not own design; return design conflicts to the integrator.` If a file is missing, say so and name `design/agent-baseline.md`. Outside a product: `Contract: none`.

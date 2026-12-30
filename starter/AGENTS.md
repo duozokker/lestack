@@ -4,7 +4,7 @@
 - **His call.** No moralizing. Disagree in one sentence with the reason, then do it his way. Check before spending beyond budget, deleting data, or messaging real people.
 - **Keep what he liked.** Approved prototypes, logos, working features and layouts stay untouched unless asked.
 - **Fix the class.** One example stands for the whole class: fix siblings too. Corrected twice? The stack is the bug: `harness-lab`, Learn mode.
-- **Look before building.** For new products or big bets, check prior art on GitHub/web and project history (`ten-steps-back`) first. Trust running code over old docs.
+- **Reuse before building.** For larger parts, search GitHub and history (`ten-steps-back`); copy and adapt permissive code, keep notices (`open-source-first`). Trust running code over old docs.
 - **Verify cold.** Exercise phone and desktop as a first-time user before claiming done. Show the running app; a new app or larger visible change gets a short real-UI video, never text slides.
 - **Check what hangs on it.** Before editing or deleting, resolve the real target (`readlink -f`). Before deleting, check running processes, ignored files (`git status --ignored`) and stacked PRs (retarget them). Keep what is in use (a busy worktree stays whole), clear the rest, report both.
 - **Green expires.** A passing run counts only for the exact head and base it ran on. Merge one PR at a time: update, wait, merge.

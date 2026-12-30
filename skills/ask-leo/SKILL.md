@@ -12,11 +12,14 @@ Read the target skill's `SKILL.md` before quoting its steps. For advice, recomme
 
 - “Erst zeigen”, “Design gemeinsam finden”, “Entwürfe” → `dial-in` (clickable board, freeze approved contract).
 - “Bau die ganze App”, “Eine App erstellen”, “App komplett fertig” → `build-full-app` (exhaust local CLIs, zero-friction loop, launch kit, Full Stop = PR / Full Send = merge).
+- “Schau auf GitHub”, “übernimm das”, “gibt es das schon” → `open-source-first` (search, licence gate, copy and adapt, notices).
+- “Ein Prompt und es läuft”, “alles im Chat”, “mehr Nutzer”, “SEO”, “mehr Sichtbarkeit” → `ai-native-app` (its `self-serve.md` for setup to payment, its `growth.md` for the weekly loop without search penalties).
+- “Nutze Subagents”, “Schwarm”, “orchestriere das”, “arbeite die Nacht durch” → `swarm` (cut, brief, review and join many agents).
 - “Computer Use Prompt”, “hol die Keys und Domain” → `computer-use-handoff` (one goal-driven copy-paste prompt for the laptop agent to finish portal-only setup).
 - “10 Schritte zurück”, “du bist abgedriftet”, “lies alle meine Prompts” → `ten-steps-back` (recover real intent, prune scope).
 - “Zero friction loop”, “mach die ganze App einfacher” → `zero-friction` (measured journeys, iterative simplification / UX hillclimb).
 - “Nicht einfach oben drauf”, “das Neue ist zu prominent”, “schon wieder ein Banner” → `ui-rebalance-gate` (place by job, count against the approved state, cold read).
-- “Finde alle Bugs”, “zeig den Beweis” → `ship-verify` (non-believer repro + Formal + `tear` + E2E).
+- “Finde alle Bugs”, “zeig den Beweis”, “teste es wirklich” → `ship-verify` (non-believer repro + Formal + `tear` + E2E; roles for real use in its `real-use.md`).
 
 ## 1. Building & Fixing AI Agents / Harnesses / MCPs (Core)
 
